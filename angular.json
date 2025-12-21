@@ -86,13 +86,27 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "src/styles.scss"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
           }
         }
       }
     }
   },
   "cli": {
-    "analytics": "8504985f-398e-4620-93de-8a8b8f4b4085"
+    "analytics": "8504985f-398e-4620-93de-8a8b8f4b4085",
+    "schematicCollections": [
+      "angular-eslint"
+    ]
   }
 }
