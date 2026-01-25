@@ -1,1 +1,45 @@
-<p>side-weather-bar works!</p>
+<section class="actual-weather-container w-sm">
+  <div
+    class="actual-weather-content rounded-md shadow-sm text-white text-center bg-gray-500 overflow-y-auto max-h-[800px]">
+    <div class="title flex items-center justify-between p-4">
+      <h4>Hourly Forecast</h4>
+
+      <div class="w-[55%]">
+        <p-select
+          [options]="weekDays"
+          [formControl]="selectedDayControl"
+          optionLabel="label"
+          [checkmark]="true"
+          optionValue="date"
+          (onChange)="onDayChange($event)"
+          placeholder="Select a City"
+          class="!color-white !bg-gray-700 !rounded-md !shadow-sm !focus:outline-none !border-none !ring-none focus:!ring-1 focus:!ring-blue-300 !w-full !md:w-56 !text-left" />
+      </div>
+    </div>
+
+    @for (hour of hourlyUpdatedForecast(); track hour.time) {
+    <div
+      class="hourly-card flex items-center justify-between text-white border-1 border-solid mb-2 mr-4 ml-4 pr-4 pl-4 last:mb-5 rounded-lg bg-gray-600 p-2">
+      <!-- Время -->
+      <div class="text-2xl opacity-80 font-bold">
+        {{ hour.time | date:'HH:mm' }}
+      </div>
+
+      <!-- Иконка погоды -->
+      <div class="">
+        <img [src]="hour.iconWeather" alt="Weather Icon" class="w-10 h-10" />
+      </div>
+
+      <!-- Температура -->
+      <div class="text-2xl font-semibold">
+        {{ hour.temp | number:'1.0-0' }}°
+      </div>
+
+      <!-- Ветер -->
+      <div class="text-xs opacity-60">
+        💨 {{ hour.windSpeed | number:'1.0-0' }} km/h
+      </div>
+    </div>
+    }
+  </div>
+</section>

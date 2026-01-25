@@ -1,6 +1,6 @@
-import {ComponentFixture, TestBed} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {WeatherMainComponent} from './weather-main';
+import { WeatherMainComponent } from './weather-main';
 
 describe('WeatherMainComponent', () => {
   let component: WeatherMainComponent;
@@ -8,9 +8,8 @@ describe('WeatherMainComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [WeatherMainComponent]
-    })
-      .compileComponents();
+      imports: [WeatherMainComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(WeatherMainComponent);
     component = fixture.componentInstance;

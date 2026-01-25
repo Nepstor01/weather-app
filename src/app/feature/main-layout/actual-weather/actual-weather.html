@@ -1,1 +1,52 @@
-<p>actual-weather works!</p>
+<section class="actual-weather-container flex gap-[2rem] flex-col">
+  @if(actualWeather()) {
+  <div class="actual-weather-wrapper w-[100%] flex items-center justify-center">
+    <div
+      class="content-wrapper flex items-center justify-between p-6 text-white w-full flex-wrap-reverse gap-2">
+      <div class="country-info">
+        {{ selectedCity()?.name }}, {{ selectedCity()?.country_code }}
+        <p>{{ selectedCity()?.country }}, {{selectedCity()?.timezone}}</p>
+      </div>
+
+      <div class="actual-weather-content">
+        <div class="temperature-block flex items-center justify-center">
+          <img
+            class="w-[100px]"
+            [src]="weatherIcon.icon"
+            [alt]="weatherIcon.alt" />
+          <span class="font-bold text-6xl italic">
+            {{ actualWeather()?.current_weather?.temperature | number:'1.0-0'
+            }}°C
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+  <div class="addtional-info-boxes flex gap-[2rem] flex-wrap">
+    <div
+      class="info-box wind-speed-box p-4 bg-gray-600 rounded-md shadow-sm mb-2">
+      <span class="block text-center">Interval</span>
+      <span class="block text-center font-semibold">
+        {{ actualWeather()?.current_weather?.interval | number:'1.0-0' }}
+      </span>
+    </div>
+
+    <div
+      class="info-box wind-speed-box p-4 bg-gray-600 rounded-md shadow-sm mb-2">
+      <span class="block text-center">💨 Wind Direction</span>
+      <span class="block text-center font-semibold">
+        {{ actualWeather()?.current_weather?.winddirection| number:'1.0-0' }}
+      </span>
+    </div>
+
+    <div
+      class="info-box wind-speed-box p-4 bg-gray-600 rounded-md shadow-sm mb-2">
+      <span class="block text-center">💨 Wind Speed</span>
+      <span class="block text-center font-semibold">
+        {{ actualWeather()?.current_weather?.windspeed | number:'1.0-0' }} km/h
+      </span>
+    </div>
+  </div>
+</section>

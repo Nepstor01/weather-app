@@ -1,7 +1,40 @@
-<section class="searching-container">
-  <form action="">
-    <input class="bg-gray-700" type="text" placeholder="Search..." />
+<section class="searching-container p-4">
+  <form [formGroup]="searchTermForm" (ngSubmit)="submitForm()" class="w-[100%]">
+    <div class="search-title pb-[2rem] text-center">
+      <h2 class="text-white text-2xl font-semibold">
+        How the sky looking today?
+      </h2>
+    </div>
 
-    <button type="submit">Search</button>
+    <div
+      class="search-container mb-4 flex items-center justify-center flex-wrap gap-2">
+      <p-iconfield iconPosition="left" class="w-full max-w-2xl">
+        <p-inputicon class="pi pi-search !text-white"></p-inputicon>
+        <p-autocomplete
+          inputStyleClass="!color-white !bg-gray-700 !rounded-md !shadow-sm !focus:outline-none !border-none !ring-none focus:!ring-1 focus:!ring-blue-300 !w-[100%]"
+          panelStyleClass="!bg-gray-700 !text-white !rounded-md !mt-2"
+          class="w-full"
+          formControlName="searchTerm"
+          [showClear]="true"
+          [suggestions]="cities()!"
+          (completeMethod)="search($event)"
+          (onClear)="weatherData.emit(null)"
+          (onSelect)="onSelectionChange($event)"
+          optionLabel="name">
+          <ng-template pTemplate="item" let-city>
+            <div class="flex gap-2">
+              <span class="font-medium">{{ city.name }}</span>
+              <span class="text-gray-400">({{ city.country_code }})</span>
+            </div>
+          </ng-template>
+        </p-autocomplete>
+      </p-iconfield>
+
+      <p-button
+        [unstyled]="true"
+        label="Search"
+        type="submit"
+        class="bg-blue-500 border-none p-2 w-24 rounded-sm text-white hover:bg-blue-600 focus:bg-blue-700 ml-5 text-center" />
+    </div>
   </form>
 </section>

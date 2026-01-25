@@ -8,9 +8,8 @@ describe('DailyForecasts', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DailyForecasts]
-    })
-    .compileComponents();
+      imports: [DailyForecasts],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(DailyForecasts);
     component = fixture.componentInstance;

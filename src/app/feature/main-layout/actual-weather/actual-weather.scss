@@ -1,0 +1,13 @@
+.actual-weather-wrapper {
+  min-height: 275px;
+  border-radius: 8px;
+  background-image: url(/images/bg-today-large.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  // width: 100vh;
+
+  .content-wrapper {
+  }
+}

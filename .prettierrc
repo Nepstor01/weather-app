@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/prettierrc",
-  "printWidth": 120,
+  "printWidth": 80,
   "tabWidth": 2,
   "useTabs": false,
   "semi": true,
@@ -11,14 +11,15 @@
   "arrowParens": "avoid",
 
   "htmlWhitespaceSensitivity": "ignore",
-  "bracketSameLine": false,
+  "bracketSameLine": true,
   "embeddedLanguageFormatting": "auto",
   "overrides": [
     {
       "files": "*.html",
       "options": {
-        "printWidth": 120,
-        "htmlWhitespaceSensitivity": "ignore"
+        "printWidth": 80,
+        "htmlWhitespaceSensitivity": "ignore",
+        "singleAttributePerLine": false
       }
     },
     {
@@ -30,7 +31,7 @@
     {
       "files": "*.scss",
       "options": {
-        "singleQuote": false
+        "singleQuote": true
       }
     },
     {

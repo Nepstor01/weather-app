@@ -8,9 +8,8 @@ describe('SideWeatherBar', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SideWeatherBar]
-    })
-    .compileComponents();
+      imports: [SideWeatherBar],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SideWeatherBar);
     component = fixture.componentInstance;

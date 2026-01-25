@@ -1,6 +1,28 @@
 <section class="main-container">
   <app-header></app-header>
-  <app-search></app-search>
-  <app-actual-weather></app-actual-weather>
-  <app-daily-forecasts></app-daily-forecasts>
+  <app-search
+    (weatherData)="updateWeatherInfo($event)"
+    (selectedCity)="selectedCity.set($event)"></app-search>
+
+  @if(currentWeather()) {
+  <div class="weather-wrapper flex justify-center p-4 gap-6 flex-wrap">
+    <div class="weather-now-section">
+      <app-actual-weather
+        [selectedCity]="selectedCity()"
+        [actualWeather]="currentWeather()"></app-actual-weather>
+      <app-daily-forecasts
+        [selectedCity]="selectedCity()"
+        [actualWeather]="currentWeather()"></app-daily-forecasts>
+    </div>
+
+    <div class="side-bar-weather">
+      <app-side-weather-bar
+        [actualWeather]="currentWeather()"></app-side-weather-bar>
+    </div>
+  </div>
+  } @else {
+  <div class="no-results-found text-center text-white text-2xl p-6">
+    <p>No search result found!</p>
+  </div>
+  }
 </section>
