@@ -20,7 +20,7 @@ export class ActualWeather {
   public selectedCity = input<CityCoords | null>(null);
 
   get weatherIcon() {
-    const code = this.actualWeather()?.current_weather?.weathercode;
+    const code = this.actualWeather()?.current.weather_code;
     return (
       WEATHER_CODE_ICON_MAP[code ?? -1] ?? {
         icon: '/images/icon-unknown.webp',

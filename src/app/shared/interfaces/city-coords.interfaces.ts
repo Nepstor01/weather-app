@@ -33,13 +33,10 @@ export interface WeatherApiResponse {
   timezone: string;
   timezone_abbreviation: string;
   elevation: number;
-
+  current: CurrentWeather;
   current_weather_units: CurrentWeatherUnits;
-  current_weather: CurrentWeather;
-
   hourly_units: HourlyUnits;
   hourly: HourlyWeather;
-
   daily_units: DailyUnits;
   daily: DailyWeather;
 }
@@ -53,15 +50,15 @@ export interface CurrentWeatherUnits {
   weathercode: string;
 }
 
-export interface CurrentWeather {
-  time: string; // ISO string
-  interval: number;
-  temperature: number;
-  windspeed: number;
-  winddirection: number;
-  is_day: number; // 0 | 1
-  weathercode: number;
-}
+// export interface CurrentWeather {
+//   time: string; // ISO string
+//   interval: number;
+//   temperature: number;
+//   windspeed: number;
+//   winddirection: number;
+//   is_day: number; // 0 | 1
+//   weathercode: number;
+// }
 
 export interface HourlyUnits {
   time: string;
@@ -93,7 +90,36 @@ export interface DailyWeather {
   time: string[]; // YYYY-MM-DD
   temperature_2m_max: number[];
   temperature_2m_min: number[];
+  apparent_temperature_mean: number[];
+  apparent_temperature_max: number[];
+  apparent_temperature_min: number[];
   precipitation_sum: number[];
   weathercode: number[];
   windspeed_10m_max: number[];
 }
+
+export interface CurrentWeather {
+  time: string;
+  interval: number;
+  relative_humidity_2m: number;
+  temperature_2m: number;
+  apparent_temperature: number;
+  is_day: number;
+  precipitation: ApiNumber;
+  rain: ApiNumber;
+  showers: ApiNumber;
+  snowfall: ApiNumber;
+  weather_code: number;
+  cloud_cover: number;
+  pressure_msl: number;
+  surface_pressure: number;
+  wind_speed_10m: number;
+  wind_direction_10m: number;
+  wind_gusts_10m: ApiNumber;
+}
+export type ApiNumber =
+  | number
+  | {
+      source: string;
+      parsedValue: number;
+    };
