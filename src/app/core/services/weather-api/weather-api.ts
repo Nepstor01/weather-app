@@ -58,6 +58,9 @@ export class WeatherApi {
         // past_days: 1,
         // forecast_days: 1,
         timezone: 'auto',
+        wind_speed_unit: 'ms',
+        temperature_unit: 'fahrenheit',
+        precipitation_unit: 'inch',
       },
     });
   }

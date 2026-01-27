@@ -35,19 +35,32 @@ export interface WeatherApiResponse {
   elevation: number;
   current: CurrentWeather;
   current_weather_units: CurrentWeatherUnits;
+  current_units: CurrentWeatherUnits;
   hourly_units: HourlyUnits;
   hourly: HourlyWeather;
   daily_units: DailyUnits;
   daily: DailyWeather;
 }
 export interface CurrentWeatherUnits {
-  time: string;
-  interval: string;
   temperature: string;
-  windspeed: string;
-  winddirection: string;
-  is_day: string;
   weathercode: string;
+  apparent_temperature: string;
+  cloud_cover: string;
+  interval: string;
+  is_day: string;
+  precipitation: string;
+  pressure_msl: string;
+  rain: string;
+  relative_humidity_2m: string;
+  showers: string;
+  snowfall: string;
+  surface_pressure: string;
+  temperature_2m: string;
+  time: string;
+  weather_code: string;
+  wind_direction_10m: string;
+  wind_gusts_10m: string;
+  wind_speed_10m: string;
 }
 
 // export interface CurrentWeather {
@@ -105,7 +118,7 @@ export interface CurrentWeather {
   temperature_2m: number;
   apparent_temperature: number;
   is_day: number;
-  precipitation: ApiNumber;
+  precipitation: number;
   rain: ApiNumber;
   showers: ApiNumber;
   snowfall: ApiNumber;

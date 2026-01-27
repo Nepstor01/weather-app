@@ -15,7 +15,8 @@
             [src]="weatherIcon.icon"
             [alt]="weatherIcon.alt" />
           <span class="font-bold text-6xl italic">
-            {{ actualWeather()?.current?.temperature_2m | number:'1.0-0' }}°C
+            {{ actualWeather()?.current?.temperature_2m | number:'1.0-0' }} {{
+            actualWeather()?.current_units?.temperature_2m}}
           </span>
         </div>
       </div>
@@ -28,7 +29,8 @@
       class="info-box wind-speed-box p-4 bg-gray-600 rounded-md shadow-sm mb-2">
       <span class="block text-center">Feels Like</span>
       <span class="block text-center font-semibold">
-        {{ actualWeather()?.current?.apparent_temperature | number:'1.0-0' }}
+        {{ actualWeather()?.current?.apparent_temperature | number:'1.0-0' }} {{
+        actualWeather()?.current_units?.apparent_temperature}}
       </span>
     </div>
 
@@ -36,7 +38,8 @@
       class="info-box wind-speed-box p-4 bg-gray-600 rounded-md shadow-sm mb-2">
       <span class="block text-center">💨 Wind Direction</span>
       <span class="block text-center font-semibold">
-        {{ actualWeather()?.current?.wind_direction_10m| number:'1.0-0' }}
+        {{ actualWeather()?.current?.wind_direction_10m | number:'1.0-0' }} {{
+        actualWeather()?.current_units?.wind_direction_10m}}
       </span>
     </div>
 
@@ -44,7 +47,26 @@
       class="info-box wind-speed-box p-4 bg-gray-600 rounded-md shadow-sm mb-2">
       <span class="block text-center">💨 Wind Speed</span>
       <span class="block text-center font-semibold">
-        {{ actualWeather()?.current?.wind_speed_10m | number:'1.0-0' }} km/h
+        {{ actualWeather()?.current?.wind_speed_10m | number:'1.0-0' }} {{
+        actualWeather()?.current_units?.wind_speed_10m}}
+      </span>
+    </div>
+
+    <div
+      class="info-box wind-speed-box p-4 bg-gray-600 rounded-md shadow-sm mb-2">
+      <span class="block text-center">Humidity</span>
+      <span class="block text-center font-semibold">
+        {{ actualWeather()?.current?.relative_humidity_2m | number:'1.0-0' }} {{
+        actualWeather()?.current_units?.relative_humidity_2m}}
+      </span>
+    </div>
+
+    <div
+      class="info-box wind-speed-box p-4 bg-gray-600 rounded-md shadow-sm mb-2">
+      <span class="block text-center">Precipitation</span>
+      <span class="block text-center font-semibold">
+        {{ actualWeather()?.current?.precipitation | number:'1.0-0' }} {{
+        actualWeather()?.current_units?.precipitation}}
       </span>
     </div>
   </div>
