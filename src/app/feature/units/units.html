@@ -1,18 +1,33 @@
 <div class="units p-8">
-  <p-multiSelect
-    [options]="unitOptions"
-    optionLabel="label"
-    optionGroupLabel="label"
-    optionGroupChildren="items"
-    placeholder="Select settings"
-    display="chip"
+  <p-select
+    [options]="viewOptions()"
+    placeholder="Units"
     [group]="true"
-    [filter]="false"
-    (onChange)="selectSettings($event)"
-    class="w-full">
-    <!-- Шаблон группы -->
-    <ng-template let-group pTemplate="group">
-      <div class="flex items-center font-semibold">{{ group.label }}</div>
+    class="w-full md:w-56"
+    panelStyleClass="units-panel"
+    optionDisabled="text-white hover:!bg-red-500">
+    <ng-template pTemplate="header">
+      <div class="switch-to-metric p-2">
+        <button
+          type="button"
+          class="p-2 bg-blue-500 text-white rounded w-full"
+          (click)="togglePreset()">
+          Switch to {{ activePreset === 'metric' ? 'Imperial' : 'Metric' }}
+        </button>
+      </div>
     </ng-template>
-  </p-multiSelect>
+
+    <ng-template let-group #group>
+      <div class="flex items-center" (click)="$event.stopPropagation()">
+        <span class="group-label">{{ group.label }}</span>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="item" let-item panelClass="option-disabled">
+      <div class="flex justify-between items-center px-2 py-1 option-disabled">
+        <i class="pi pi-check pr-2" *ngIf="item.checked"></i>
+        <span (click)="$event.stopPropagation()">{{ item.label }}</span>
+      </div>
+    </ng-template>
+  </p-select>
 </div>
