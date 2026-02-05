@@ -46,7 +46,9 @@ export class Search implements OnInit {
   public searchTermForm!: FormGroup;
   public cities = signal<CityCoords[] | null>(null);
   public weatherData = output<WeatherApiResponse | null>();
-  public selectedCity = output<CityCoords | null>();
+  public publishSelectedCity = output<CityCoords | null>();
+
+  private selectedCity = signal<CityCoords | null>(null);
 
   // DI
   private readonly weatherService = inject(WeatherApi);
@@ -73,22 +75,28 @@ export class Search implements OnInit {
   }
 
   public submitForm(): void {
-    const searchTerm = this.searchTermForm.get('searchTerm')?.value;
+    console.log('Selected city:', this.selectedCity());
 
-    this.weatherService.getCoordsByCity(searchTerm).subscribe(result => {
-      this.cities.set(result);
-    });
+    this.weatherService
+      .getWeatherByCoords(
+        this.selectedCity()!.latitude,
+        this.selectedCity()!.longitude,
+      )
+      .subscribe(res => {
+        this.weatherData.emit(res);
+      });
   }
 
   public onSelectionChange(city: AutoCompleteSelectEvent): void {
     console.log('Selected city:', city);
-    this.selectedCity.emit(city.value);
+    this.publishSelectedCity.emit(city.value);
+    this.selectedCity.set(city.value);
 
-    this.weatherService
-      .getWeatherByCoords(city.value.latitude, city.value.longitude)
-      .subscribe(res => {
-        this.weatherData.emit(res);
-      });
+    // this.weatherService
+    //   .getWeatherByCoords(city.value.latitude, city.value.longitude)
+    //   .subscribe(res => {
+    //     this.weatherData.emit(res);
+    //   });
   }
 
   public search(event: { query: string }) {

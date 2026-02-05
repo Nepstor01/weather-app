@@ -1,5 +1,147 @@
-.option-disabled {
-  cursor: default;
-  color: #fff !important;
-  opacity: 1;
+.units {
+  position: relative;
+
+  .custom-select {
+    position: relative;
+    display: inline-block;
+
+    .custom-select-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: rgb(54, 65, 83);
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        border-color: #3b82f6;
+      }
+
+      .custom-select-label {
+        color: #fff;
+        font-size: 1rem;
+      }
+
+      .custom-select-dropdown-icon {
+        display: flex;
+        color: #fff;
+        font-size: 0.875rem;
+        transition: transform 0.2s;
+      }
+    }
+
+    &.open .custom-select-wrapper {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+
+      .custom-select-dropdown-icon {
+        transform: rotate(180deg);
+      }
+    }
+
+    .custom-select-panel {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      z-index: 1000;
+      max-height: 400px;
+      overflow-y: auto;
+
+      @media (max-width: 640px) {
+        left: auto;
+        right: 0;
+        width: 250px;
+      }
+
+      .custom-select-header {
+        border-bottom: 1px solid #e5e7eb;
+        padding: 0;
+
+        .switch-to-metric {
+          padding: 0.5rem;
+
+          button {
+            width: 100%;
+            padding: 0.5rem;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: background-color 0.2s;
+
+            &:hover {
+              background-color: #2563eb;
+            }
+          }
+        }
+      }
+
+      .custom-select-list {
+        padding: 0.7rem 0;
+      }
+
+      .custom-select-option-group {
+        padding: 0.75rem 1rem 0.5rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: #374151;
+        background-color: #f9fafb;
+
+        .group-label {
+          font-weight: 600;
+        }
+      }
+
+      .custom-select-option {
+        padding: 0.5rem 1rem;
+        cursor: default;
+        font-size: 0.875rem;
+        color: #374151;
+        transition: background-color 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        .pi-check {
+          color: #3b82f6;
+          font-size: 0.875rem;
+          margin-right: 0.5rem;
+        }
+
+        &.p-disabled {
+          opacity: 0.6;
+          pointer-events: none;
+        }
+
+        &.active {
+          background-color: #c9d7ff;
+        }
+
+        span {
+          flex: 1;
+        }
+      }
+    }
+  }
+
+  .dropdown-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+  }
 }

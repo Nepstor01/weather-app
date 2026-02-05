@@ -1,33 +1,55 @@
 <div class="units p-8">
-  <p-select
-    [options]="viewOptions()"
-    placeholder="Units"
-    [group]="true"
-    class="w-full md:w-56"
-    panelStyleClass="units-panel"
-    optionDisabled="text-white hover:!bg-red-500">
-    <ng-template pTemplate="header">
-      <div class="switch-to-metric p-2">
-        <button
-          type="button"
-          class="p-2 bg-blue-500 text-white rounded w-full"
-          (click)="togglePreset()">
-          Switch to {{ activePreset === 'metric' ? 'Imperial' : 'Metric' }}
-        </button>
-      </div>
-    </ng-template>
+  <div class="custom-select w-full md:w-56" [class.open]="isOpen()">
+    <div class="custom-select-wrapper" (click)="toggleDropdown()">
+      <span class="custom-select-label">Units</span>
+      <span class="custom-select-dropdown-icon">
+        <i class="pi pi-chevron-down"></i>
+      </span>
+    </div>
 
-    <ng-template let-group #group>
-      <div class="flex items-center" (click)="$event.stopPropagation()">
-        <span class="group-label">{{ group.label }}</span>
+    @if(isOpen()) {
+    <div class="custom-select-panel" (click)="$event.stopPropagation()">
+      <!-- Header -->
+      <div class="custom-select-header">
+        <div class="switch-to-metric p-2">
+          <button
+            type="button"
+            class="p-2 bg-blue-500 text-white rounded w-full"
+            (click)="togglePreset()">
+            Switch to {{ activePreset === 'metric' ? 'Imperial' : 'Metric' }}
+          </button>
+        </div>
       </div>
-    </ng-template>
 
-    <ng-template pTemplate="item" let-item panelClass="option-disabled">
-      <div class="flex justify-between items-center px-2 py-1 option-disabled">
-        <i class="pi pi-check pr-2" *ngIf="item.checked"></i>
-        <span (click)="$event.stopPropagation()">{{ item.label }}</span>
+      <!-- Options List -->
+      <div class="custom-select-list h-60 lg:h-auto overflow-y-auto">
+        @for (group of viewOptions(); track $index) {
+        <!-- Group Label -->
+        <div class="custom-select-option-group">
+          <div class="flex items-center">
+            <span class="group-label">{{ group.label }}</span>
+          </div>
+        </div>
+
+        <!-- Group Items -->
+        @for (item of group.items; track $index) {
+        <div
+          class="custom-select-option flex justify-between items-center px-2 py-1"
+          [class.active]="item.checked"
+          [class.p-disabled]="item.disabled">
+          @if(item.checked) {
+          <i class="pi pi-check pr-2"></i>
+          }
+          <span>{{ item.label }}</span>
+        </div>
+        } }
       </div>
-    </ng-template>
-  </p-select>
+    </div>
+    }
+  </div>
+
+  <!-- Backdrop to close dropdown -->
+  @if(isOpen()) {
+  <div class="dropdown-backdrop" (click)="closeDropdown()"></div>
+  }
 </div>

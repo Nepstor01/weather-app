@@ -1,10 +1,10 @@
 <div
-  class="header-wrapper flex items-center justify-center lg:justify-between px-4 flex-wrap">
+  class="header-wrapper flex items-center justify-center lg:justify-between px-4">
   <div class="text-xl font-medium text-black dark:text-white">
     <img class="inline w-50 mr-2" src="/images/logo.svg" alt="logo" />
   </div>
 
-  <div class="header-units w-[300px] lg:w-[400px]">
-    <app-units></app-units>
+  <div class="header-units w-[225px] lg:w-[400px]">
+    <app-units [selectedCity]="selectedCity()"></app-units>
   </div>
 </div>

@@ -1,33 +1,38 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MultiSelectModule } from 'primeng/multiselect';
-import { RadioButtonModule } from 'primeng/radiobutton';
-import { SelectModule } from 'primeng/select';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  HostListener,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { EventsBusService } from '../../core/services/events-bus.service';
+import { CityCoords } from '../../shared/interfaces/city-coords.interfaces';
 type UnitsPreset = 'metric' | 'imperial';
 
 @Component({
   selector: 'app-units',
-  imports: [
-    CommonModule,
-    MultiSelectModule,
-    FormsModule,
-    RadioButtonModule,
-    SelectModule,
-  ],
+  imports: [CommonModule],
   templateUrl: './units.html',
   styleUrl: './units.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Units {
-  unitOptions = signal<any[]>([]);
+  public selectedCity = input<CityCoords>();
 
-  readonly system = signal<UnitsPreset>('metric');
-  selected: Record<string, string | null> = {
-    temperature: 'celsius',
-    wind: 'kmh',
-    precipitation: 'mm',
-  };
-  readonly viewOptions = computed(() => {
+  // DI
+  private readonly eventsBusService = inject(EventsBusService);
+
+  public isOpen = signal(false);
+  private unitOptions = signal<any[]>([]);
+
+  public unitsSettings = output<string>();
+
+  public readonly system = signal<string>('metric');
+  public readonly viewOptions = computed(() => {
     console.log('viewOptions recompute', this.system());
     const activeSystem = this.system();
 
@@ -39,7 +44,13 @@ export class Units {
       })),
     }));
   });
-  activePreset: UnitsPreset | null = 'metric';
+
+  public activePreset: string | null = 'metric';
+
+  @HostListener('document:keydown.escape')
+  onEscapePress(): void {
+    this.closeDropdown();
+  }
 
   constructor() {
     this.unitOptions.set([
@@ -103,13 +114,37 @@ export class Units {
     ]);
   }
 
-  togglePreset(): void {
-    console.log('Check system');
+  public toggleDropdown(): void {
+    this.isOpen.set(!this.isOpen());
+  }
 
+  public closeDropdown(): void {
+    this.isOpen.set(false);
+  }
+
+  public togglePreset(): void {
     this.system.set(this.system() === 'metric' ? 'imperial' : 'metric');
+    this.activePreset = this.system();
 
     console.log(this.viewOptions());
 
-    this.activePreset = this.system();
+    if (this.system() === 'imperial') {
+      this.eventsBusService.publishUnitsSettingChange({
+        latitude: this.selectedCity()?.latitude ?? null,
+        longitude: this.selectedCity()?.longitude ?? null,
+        temperature_unit: 'fahrenheit',
+        precipitation_unit: 'inch',
+        wind_speed_unit: 'ms',
+      });
+    } else {
+      this.eventsBusService.publishUnitsSettingChange({
+        latitude: this.selectedCity()?.latitude ?? null,
+        longitude: this.selectedCity()?.longitude ?? null,
+        temperature_unit: '',
+        precipitation_unit: '',
+        wind_speed_unit: '',
+      });
+      console.log('metric selected');
+    }
   }
 }

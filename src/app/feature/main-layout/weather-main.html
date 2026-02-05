@@ -1,8 +1,8 @@
 <section class="main-container p-1 lg:p-5">
-  <app-header></app-header>
+  <app-header [selectedCity]="selectedCity()"></app-header>
   <app-search
     (weatherData)="updateWeatherInfo($event)"
-    (selectedCity)="selectedCity.set($event)"></app-search>
+    (publishSelectedCity)="selectedCity.set($event)"></app-search>
 
   @if(currentWeather()) {
   <div class="weather-wrapper flex justify-center p-4 gap-6 flex-wrap">

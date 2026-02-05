@@ -37,7 +37,8 @@
 
       <!-- Ветер -->
       <div class="text-xs opacity-60">
-        💨 {{ hour.windSpeed | number:'1.0-0' }} km/h
+        💨 {{ hour.windSpeed | number:'1.0-0' }}
+        {{selectedDayHourly()?.hourly_units?.windspeed_10m}}
       </div>
     </div>
     }

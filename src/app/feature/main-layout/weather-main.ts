@@ -25,8 +25,6 @@ export class WeatherMainComponent {
   public hourlyWeather = signal<any>(null);
 
   public updateWeatherInfo(event: any) {
-    console.log(event);
-
     this.currentWeather.set(event);
   }
 
