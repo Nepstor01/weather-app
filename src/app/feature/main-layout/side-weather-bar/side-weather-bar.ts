@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { SelectModule } from 'primeng/select';
-import { of, switchMap, take } from 'rxjs';
+import { of, switchMap, withLatestFrom } from 'rxjs';
 import { EventsBusService } from '../../../core/services/events-bus.service';
 import { WeatherApi } from '../../../core/services/weather-api/weather-api';
 import { WeatherApiResponse } from '../../../shared/interfaces/city-coords.interfaces';
@@ -22,22 +22,66 @@ import { WEATHER_CODE_ICON_MAP } from '../../utils/weather-code-map';
 })
 export class SideWeatherBar {
   public actualWeather = input<WeatherApiResponse | null>(null);
-
   // DI
   private readonly eventsBusService = inject(EventsBusService);
 
   public selectedDayControl = new FormControl<string | null>(null);
-
   public selectedDayHourly = signal<WeatherApiResponse | null>(null);
-
   private readonly weatherService = inject(WeatherApi);
 
-  private effectWeather = effect(() => {
-    const days = this.weekDays;
-    if (!days?.length) return;
+  // Effect: Set first day only on initial load
+  private effectSetFirstDay = effect(
+    () => {
+      if (!this.actualWeather()) return;
 
-    this.selectedDayControl.setValue(days[0].date, { emitEvent: false });
-  });
+      const days = this.weekDays();
+      if (!days?.length) return;
+
+      // Only set first day if no day is selected yet
+      if (this.selectedDayControl.value === null) {
+        console.log('Setting initial day to:', days[0].date);
+        this.selectedDayControl.setValue(days[0].date);
+      }
+    },
+    { allowSignalWrites: true },
+  );
+
+  // Effect: Reload data when units change for currently selected day
+  private effectReloadOnUnitsChange = effect(
+    () => {
+      // Track both actualWeather and weekDays to react to units changes
+      const weather = this.actualWeather();
+      const days = this.weekDays();
+
+      if (!weather || !days?.length) return;
+
+      const selectedDay = this.selectedDayControl.value;
+      if (!selectedDay) return;
+
+      console.log('Reloading data for selected day:', selectedDay);
+
+      // Reload hourly data for the currently selected day with current units
+      of(selectedDay)
+        .pipe(
+          withLatestFrom(this.eventsBusService.unitsSettings$),
+          switchMap(([day, units]) =>
+            this.weatherService.getHourlyWeatherByCoords(
+              day,
+              day,
+              weather.latitude.toString(),
+              weather.longitude.toString(),
+              units.temperature_unit,
+              units.precipitation_unit,
+              units.wind_speed_unit,
+            ),
+          ),
+        )
+        .subscribe(data => {
+          this.selectedDayHourly.set(data);
+        });
+    },
+    { allowSignalWrites: true },
+  );
 
   public hourlyUpdatedForecast = computed(() => {
     const hourly =
@@ -60,9 +104,11 @@ export class SideWeatherBar {
       .filter(item => item.time.startsWith(today));
   });
 
-  get weekDays() {
+  public weekDays = computed(() => {
     const daily = this.actualWeather()?.daily;
     if (!daily) return [];
+
+    console.log('WeekDays Runs');
 
     return daily.time.map(date => ({
       date,
@@ -70,68 +116,33 @@ export class SideWeatherBar {
         weekday: 'long',
       }),
     }));
-  }
+  });
 
   public onDayChange(event: any) {
-    console.log('Selected day:', event.value);
+    console.log('Selected day:', this.actualWeather());
+    if (!this.actualWeather()) return;
 
     if (event.value === null) return;
 
-    this.selectedDayControl.setValue(event.value, { emitEvent: false });
+    this.selectedDayControl.setValue(event.value);
 
-    this.weatherService
-      .getHourlyWeatherByCoords(
-        event.value,
-        event.value,
-        this.actualWeather()?.latitude.toString(),
-        this.actualWeather()?.longitude.toString(),
-      )
+    of(event.value)
       .pipe(
-        switchMap(data =>
-          this.eventsBusService.unitsSettings$.pipe(
-            take(1),
-            switchMap(units => {
-              // если units НЕТ — возвращаем первый ответ
-              if (!units) {
-                return of(data);
-              }
-
-              // если units ЕСТЬ — делаем второй запрос с units
-              return this.weatherService.getHourlyWeatherByCoords(
-                event.value,
-                event.value,
-                this.actualWeather()?.latitude.toString(),
-                this.actualWeather()?.longitude.toString(),
-                units.temperature_unit,
-                units.precipitation_unit,
-                units.wind_speed_unit,
-              );
-            }),
+        withLatestFrom(this.eventsBusService.unitsSettings$),
+        switchMap(([selectedDay, units]) =>
+          this.weatherService.getHourlyWeatherByCoords(
+            selectedDay,
+            selectedDay,
+            this.actualWeather()?.latitude.toString(),
+            this.actualWeather()?.longitude.toString(),
+            units.temperature_unit,
+            units.precipitation_unit,
+            units.wind_speed_unit,
           ),
         ),
       )
       .subscribe(data => {
         this.selectedDayHourly.set(data);
       });
-
-    // this.eventsBusService.unitsSettings$
-    //   .pipe(
-    //     take(1),
-    //     switchMap(units =>
-    //       this.weatherService.getHourlyWeatherByCoords(
-    //         event.value, // выбранный день
-    //         event.value, // если нужно дважды (как у тебя)
-    //         units.latitude?.toString(),
-    //         units.longitude?.toString(),
-    //         units?.temperature_unit,
-    //         units?.precipitation_unit,
-    //         units?.wind_speed_unit,
-    //       ),
-    //     ),
-    //   )
-    //   .subscribe(data => {
-    //     console.log('Hourly weather for selected day:', data);
-    //     this.selectedDayHourly.set(data);
-    //   });
   }
 }

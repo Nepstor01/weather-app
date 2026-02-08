@@ -6,7 +6,7 @@
 
       <div class="w-[55%]">
         <p-select
-          [options]="weekDays"
+          [options]="weekDays()"
           [formControl]="selectedDayControl"
           optionLabel="label"
           [checkmark]="true"
@@ -20,22 +20,23 @@
     @for (hour of hourlyUpdatedForecast(); track hour.time) {
     <div
       class="hourly-card flex items-center justify-between text-white border-1 border-solid mb-2 mr-4 ml-4 pr-4 pl-4 last:mb-5 rounded-lg bg-gray-600 p-2">
-      <!-- Время -->
+      <!-- Time -->
       <div class="text-2xl opacity-80 font-bold">
         {{ hour.time | date:'HH:mm' }}
       </div>
 
-      <!-- Иконка погоды -->
+      <!-- Weather Icon -->
       <div class="">
         <img [src]="hour.iconWeather" alt="Weather Icon" class="w-10 h-10" />
       </div>
 
-      <!-- Температура -->
+      <!-- Temperature -->
       <div class="text-2xl font-semibold">
-        {{ hour.temp | number:'1.0-0' }}°
+        {{ hour.temp | number:'1.0-0' }}
+        {{selectedDayHourly()?.hourly_units?.temperature_2m}}
       </div>
 
-      <!-- Ветер -->
+      <!-- Wind -->
       <div class="text-xs opacity-60">
         💨 {{ hour.windSpeed | number:'1.0-0' }}
         {{selectedDayHourly()?.hourly_units?.windspeed_10m}}

@@ -9,13 +9,14 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { EventsBusService } from '../../core/services/events-bus.service';
 import { CityCoords } from '../../shared/interfaces/city-coords.interfaces';
 type UnitsPreset = 'metric' | 'imperial';
 
 @Component({
   selector: 'app-units',
-  imports: [CommonModule],
+  imports: [CommonModule, TranslocoDirective],
   templateUrl: './units.html',
   styleUrl: './units.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,8 +26,21 @@ export class Units {
 
   // DI
   private readonly eventsBusService = inject(EventsBusService);
+  private readonly translocoService = inject(TranslocoService);
 
   public isOpen = signal(false);
+  public isLangOpen = signal(false);
+  public currentLang = signal('en');
+  public availableLangs = [
+    { code: 'en', label: 'English', flag: '🇬🇧' },
+    { code: 'ru', label: 'Русский', flag: '🇷🇺' },
+  ];
+
+  public currentLangFlag = computed(() => {
+    const lang = this.availableLangs.find(l => l.code === this.currentLang());
+    return lang?.flag ?? '🇬🇧';
+  });
+
   private unitOptions = signal<any[]>([]);
 
   public unitsSettings = output<string>();
@@ -122,7 +136,26 @@ export class Units {
     this.isOpen.set(false);
   }
 
+  public toggleLangDropdown(): void {
+    this.isLangOpen.set(!this.isLangOpen());
+  }
+
+  public closeLangDropdown(): void {
+    this.isLangOpen.set(false);
+  }
+
+  public changeLang(langCode: string): void {
+    this.translocoService.setActiveLang(langCode);
+    this.currentLang.set(langCode);
+    this.closeLangDropdown();
+  }
+
   public togglePreset(): void {
+    if (!this.selectedCity()) {
+      alert('Please select a city first to change units');
+      return;
+    }
+
     this.system.set(this.system() === 'metric' ? 'imperial' : 'metric');
     this.activePreset = this.system();
 
@@ -140,9 +173,9 @@ export class Units {
       this.eventsBusService.publishUnitsSettingChange({
         latitude: this.selectedCity()?.latitude ?? null,
         longitude: this.selectedCity()?.longitude ?? null,
-        temperature_unit: '',
-        precipitation_unit: '',
-        wind_speed_unit: '',
+        temperature_unit: null,
+        precipitation_unit: null,
+        wind_speed_unit: null,
       });
       console.log('metric selected');
     }

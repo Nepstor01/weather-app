@@ -1,6 +1,42 @@
 .units {
   position: relative;
 
+  .lang-switcher {
+    position: relative;
+
+    .lang-button {
+      transition: all 0.2s;
+
+      &:hover {
+        background-color: #4b5563;
+      }
+    }
+
+    .lang-panel {
+      animation: fadeIn 0.2s ease-in-out;
+
+      .lang-option {
+        transition: background-color 0.2s;
+
+        &.active {
+          background-color: #e0e7ff;
+        }
+
+        &:first-child {
+          border-radius: 6px 6px 0 0;
+        }
+
+        &:last-child {
+          border-radius: 0 0 6px 6px;
+        }
+      }
+    }
+
+    .lang-backdrop {
+      background: transparent;
+    }
+  }
+
   .custom-select {
     position: relative;
     display: inline-block;

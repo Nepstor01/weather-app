@@ -2,21 +2,21 @@
   <div class="daily-container grid grid-cols-2 gap-4 lg:grid-cols-7">
     @for (day of dailyForecast; track day.date) {
     <div class="daily-card flex flex-col items-center p-4 text-white">
-      <!-- Дата -->
+      <!-- Date -->
       <div class="text-sm opacity-80">{{ day.date | date:'EEE, dd' }}</div>
 
-      <!-- Иконка погоды -->
+      <!-- Weather Icon -->
       <div class="my-2">
         <img [src]="day.iconWeather" alt="Weather Icon" class="w-12 h-12" />
       </div>
 
-      <!-- Температуры -->
+      <!-- Temperature -->
       <div class="flex gap-2 text-lg">
         <span class="font-semibold">{{ day.maxTemp | number:'1.0-0' }}°</span>
         <span class="opacity-60">{{ day.minTemp | number:'1.0-0' }}°</span>
       </div>
 
-      <!-- Ветер -->
+      <!-- Wind -->
       <div class="text-xs opacity-60">
         💨 {{ day.windSpeed | number:'1.0-0' }} km/h
       </div>

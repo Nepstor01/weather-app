@@ -99,6 +99,13 @@ export class Search implements OnInit {
     //   });
   }
 
+  public clearSearchData(): void {
+    this.cities.set([]);
+    this.publishSelectedCity.emit(null);
+    this.weatherData.emit(null);
+    this.selectedCity.set(null);
+  }
+
   public search(event: { query: string }) {
     const value = event.query?.trim();
 

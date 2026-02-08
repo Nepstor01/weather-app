@@ -97,9 +97,9 @@ export class WeatherApi {
     endDate: string,
     latitude?: string,
     longitude?: string,
-    temperatureUnit?: string,
-    precipitationUnit?: string,
-    windSpeedUnit?: string,
+    temperatureUnit: string | null = null,
+    precipitationUnit: string | null = null,
+    windSpeedUnit: string | null = null,
   ): Observable<WeatherApiResponse> {
     const url = 'https://api.open-meteo.com/v1/forecast';
 

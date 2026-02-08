@@ -18,7 +18,7 @@
           [showClear]="true"
           [suggestions]="cities()!"
           (completeMethod)="search($event)"
-          (onClear)="weatherData.emit(null)"
+          (onClear)="clearSearchData()"
           (onSelect)="onSelectionChange($event)"
           optionLabel="name">
           <ng-template pTemplate="item" let-city>
