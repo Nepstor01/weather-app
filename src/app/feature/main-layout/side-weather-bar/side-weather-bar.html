@@ -1,6 +1,6 @@
 <section class="actual-weather-container w-sm">
   <div
-    class="actual-weather-content rounded-md shadow-sm text-white text-center bg-gray-500 overflow-y-auto max-h-[800px]">
+    class="actual-weather-content rounded-md shadow-lg text-white bg-gradient-to-tr from-sky-300 to-gray-700 text-center overflow-y-auto max-h-[600px]">
     <div class="title flex items-center justify-between p-4">
       <h4>Hourly Forecast</h4>
 
@@ -19,7 +19,7 @@
 
     @for (hour of hourlyUpdatedForecast(); track hour.time) {
     <div
-      class="hourly-card flex items-center justify-between text-white border-1 border-solid mb-2 mr-4 ml-4 pr-4 pl-4 last:mb-5 rounded-lg bg-gray-600 p-2">
+      class="hourly-card flex items-center justify-between text-white border-1 border-solid mb-2 mr-4 ml-4 pr-4 pl-4 last:mb-5 rounded-lg p-2 !shadow-lg">
       <!-- Time -->
       <div class="text-2xl opacity-80 font-bold">
         {{ hour.time | date:'HH:mm' }}
