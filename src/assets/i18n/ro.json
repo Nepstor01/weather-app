@@ -1,0 +1,35 @@
+{
+  "units": "Unități",
+  "search": {
+    "title": "Cum arată cerul astăzi?",
+    "placeholder": "Vă rugăm să introduceți numele orașului",
+    "button": "Căutare"
+  },
+  "weather": {
+    "feelsLike": "Se simte ca",
+    "windDirection": "Direcția vântului",
+    "windSpeed": "Viteza vântului",
+    "humidity": "Umiditate",
+    "precipitation": "Precipitații"
+  },
+  "sidebar": {
+    "hourlyForecast": "Prognoza pe ore",
+    "selectCity": "Selectați un oraș"
+  },
+  "units_selector": {
+    "switchTo": "Comutați la",
+    "metric": "Metric",
+    "imperial": "Imperial",
+    "temperature": "Temperatură",
+    "celsius": "Celsius (°C)",
+    "fahrenheit": "Fahrenheit (°F)",
+    "windSpeed": "Viteza vântului",
+    "kmh": "km/h",
+    "ms": "m/s",
+    "precipitation": "Precipitații",
+    "millimeters": "Milimetri (mm)",
+    "inches": "Inchi (in)",
+    "selectCityFirst": "Vă rugăm să selectați mai întâi un oraș pentru a schimba unitățile"
+  },
+  "noResults": "Nu s-au găsit rezultate!"
+}

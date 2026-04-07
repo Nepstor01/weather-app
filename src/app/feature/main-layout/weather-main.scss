@@ -1,21 +1,116 @@
 .main-container {
-  background: #322873;
-  background: linear-gradient(
-    7deg,
-    rgba(50, 40, 115, 1) 0%,
-    rgba(148, 187, 233, 1) 100%
-  );
-  height: 100%;
-  color: #fff;
-  overflow-y: scroll;
+  position: relative;
+  min-height: 100vh;
+  color: var(--text-white);
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  /* Modern Multi-layer Background */
+  background: 
+    /* Top atmospheric layer */
+    radial-gradient(
+      ellipse at 20% 0%,
+      rgba(120, 119, 198, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 0%,
+      rgba(98, 149, 255, 0.25) 0%,
+      transparent 50%
+    ),
+    /* Middle cloud layer */
+    radial-gradient(
+        ellipse at 50% 100%,
+        rgba(148, 187, 233, 0.2) 0%,
+        transparent 60%
+      ),
+    /* Base gradient */
+    linear-gradient(
+        135deg,
+        #1a1a2e 0%,
+        #16213e 25%,
+        #0f3460 50%,
+        #533483 75%,
+        #7c5ba7 100%
+      );
+
+  background-attachment: fixed;
+  background-size: cover;
+
+  /* Animated subtle overlay */
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(
+        circle at 30% 50%,
+        rgba(148, 187, 233, 0.08) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 70% 50%,
+        rgba(83, 52, 131, 0.08) 0%,
+        transparent 50%
+      );
+    animation: atmosphericMove 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Dark overlay for better text readability */
+  &::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+@keyframes atmosphericMove {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-10px, -10px) scale(1.05);
+  }
 }
 
 .main-hover:hover {
-  background-color: #1a1a40;
+  background-color: rgba(26, 26, 64, 0.6);
+  backdrop-filter: blur(4px);
   cursor: pointer;
-  opacity: 0.9;
+  opacity: 0.95;
+  transition: all 0.3s ease;
 }
 
-.a {
-  top: 3.23px;
+/* Custom Scrollbar */
+.main-container::-webkit-scrollbar {
+  width: 10px;
+}
+
+.main-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.main-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
 }

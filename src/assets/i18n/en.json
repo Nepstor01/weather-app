@@ -1,3 +1,35 @@
 {
-  "units": "Units"
+  "units": "Units",
+  "search": {
+    "title": "How the sky looking today?",
+    "placeholder": "Please type a city name",
+    "button": "Search"
+  },
+  "weather": {
+    "feelsLike": "Feels Like",
+    "windDirection": "Wind Direction",
+    "windSpeed": "Wind Speed",
+    "humidity": "Humidity",
+    "precipitation": "Precipitation"
+  },
+  "sidebar": {
+    "hourlyForecast": "Hourly Forecast",
+    "selectCity": "Select a City"
+  },
+  "units_selector": {
+    "switchTo": "Switch to",
+    "metric": "Metric",
+    "imperial": "Imperial",
+    "temperature": "Temperature",
+    "celsius": "Celsius (°C)",
+    "fahrenheit": "Fahrenheit (°F)",
+    "windSpeed": "Wind Speed",
+    "kmh": "km/h",
+    "ms": "m/s",
+    "precipitation": "Precipitation",
+    "millimeters": "Millimeters (mm)",
+    "inches": "Inches (in)",
+    "selectCityFirst": "Please select a city first to change units"
+  },
+  "noResults": "No search result found!"
 }

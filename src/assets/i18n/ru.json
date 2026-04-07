@@ -1,3 +1,35 @@
 {
-  "units": "Единицы"
+  "units": "Единицы",
+  "search": {
+    "title": "Как выглядит небо сегодня?",
+    "placeholder": "Пожалуйста, введите название города",
+    "button": "Поиск"
+  },
+  "weather": {
+    "feelsLike": "Ощущается как",
+    "windDirection": "Направление ветра",
+    "windSpeed": "Скорость ветра",
+    "humidity": "Влажность",
+    "precipitation": "Осадки"
+  },
+  "sidebar": {
+    "hourlyForecast": "Почасовой прогноз",
+    "selectCity": "Выберите город"
+  },
+  "units_selector": {
+    "switchTo": "Переключить на",
+    "metric": "Метрическая",
+    "imperial": "Имперская",
+    "temperature": "Температура",
+    "celsius": "Цельсий (°C)",
+    "fahrenheit": "Фаренгейт (°F)",
+    "windSpeed": "Скорость ветра",
+    "kmh": "км/ч",
+    "ms": "м/с",
+    "precipitation": "Осадки",
+    "millimeters": "Миллиметры (мм)",
+    "inches": "Дюймы (in)",
+    "selectCityFirst": "Пожалуйста, сначала выберите город для изменения единиц измерения"
+  },
+  "noResults": "Результаты поиска не найдены!"
 }

@@ -1,8 +1,30 @@
 /* You can add global styles to this file, and also import other style files */
 
+:root {
+  /* Color Palette for Weather App */
+  --primary-dark: #1a1a2e;
+  --primary-blue: #0f3460;
+  --accent-blue: #16213e;
+  --sky-light: #94bbe9;
+  --sky-medium: #6ba3d4;
+  --sky-dark: #4a8fc7;
+  --overlay-dark: rgba(0, 0, 0, 0.3);
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.15);
+  --shadow-strong: 0 16px 48px rgba(0, 0, 0, 0.25);
+
+  /* Typography */
+  --font-primary: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --text-white: #ffffff;
+  --text-light: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.7);
+}
+
 * {
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-primary);
 }
 
 body,
@@ -10,12 +32,19 @@ html {
   margin: 0;
   padding: 0;
   height: 100%;
-  color: #fff;
+  color: var(--text-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
   text-decoration: none;
   color: inherit;
+  transition: opacity 0.3s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
 }
 
 h1,
@@ -24,9 +53,20 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: normal;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-white);
 }
 
 button {
   cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // &:hover {
+  //   transform: translateY(-1px);
+  // }
+
+  // &:active {
+  //   transform: translateY(0);
+  // }
 }

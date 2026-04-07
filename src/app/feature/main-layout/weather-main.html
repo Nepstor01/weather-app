@@ -1,4 +1,4 @@
-<section class="main-container p-1 lg:p-5">
+<section class="main-container p-1 lg:p-5" *transloco="let t;">
   <app-header [selectedCity]="selectedCity()"></app-header>
   <app-search
     (weatherData)="updateWeatherInfo($event)"
@@ -22,7 +22,7 @@
   </div>
   } @else {
   <div class="no-results-found text-center text-white text-2xl p-6">
-    <p>No search result found!</p>
+    <p>{{ t('noResults') }}</p>
   </div>
   }
 </section>

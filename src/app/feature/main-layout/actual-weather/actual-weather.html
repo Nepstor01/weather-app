@@ -1,4 +1,6 @@
-<section class="actual-weather-container flex gap-[2rem] flex-col">
+<section
+  class="actual-weather-container flex gap-[2rem] flex-col"
+  *transloco="let t;">
   @if(actualWeather()) {
   <div class="actual-weather-wrapper w-[100%] flex items-center justify-center">
     <div
@@ -27,7 +29,7 @@
   <div class="addtional-info-boxes grid grid-cols-2 gap-4 lg:grid-cols-5">
     <div
       class="info-box wind-speed-box p-4 bg-[linear-gradient(90deg,_rgba(77,_77,_77,_0)_0%,_rgba(2,_2,_60,_0)_12%,_rgba(0,_0,_0,_0.31)_100%)] rounded-md shadow-lg mb-2">
-      <span class="block text-center">Feels Like</span>
+      <span class="block text-center">{{ t('weather.feelsLike') }}</span>
       <span class="block text-center font-semibold">
         {{ actualWeather()?.current?.apparent_temperature | number:'1.0-0' }} {{
         actualWeather()?.current_units?.apparent_temperature}}
@@ -36,7 +38,7 @@
 
     <div
       class="info-box wind-speed-box p-4 bg-[linear-gradient(90deg,_rgba(77,_77,_77,_0)_0%,_rgba(2,_2,_60,_0)_12%,_rgba(0,_0,_0,_0.31)_100%)] rounded-md shadow-lg mb-2">
-      <span class="block text-center">💨 Wind Direction</span>
+      <span class="block text-center">💨 {{ t('weather.windDirection') }}</span>
       <span class="block text-center font-semibold">
         {{ actualWeather()?.current?.wind_direction_10m | number:'1.0-0' }} {{
         actualWeather()?.current_units?.wind_direction_10m}}
@@ -45,7 +47,7 @@
 
     <div
       class="info-box wind-speed-box p-4 bg-[linear-gradient(90deg,_rgba(77,_77,_77,_0)_0%,_rgba(2,_2,_60,_0)_12%,_rgba(0,_0,_0,_0.31)_100%)] rounded-md shadow-lg mb-2">
-      <span class="block text-center">💨 Wind Speed</span>
+      <span class="block text-center">💨 {{ t('weather.windSpeed') }}</span>
       <span class="block text-center font-semibold">
         {{ actualWeather()?.current?.wind_speed_10m | number:'1.0-0' }} {{
         actualWeather()?.current_units?.wind_speed_10m}}
@@ -54,7 +56,7 @@
 
     <div
       class="info-box wind-speed-box p-4 bg-[linear-gradient(90deg,_rgba(77,_77,_77,_0)_0%,_rgba(2,_2,_60,_0)_12%,_rgba(0,_0,_0,_0.31)_100%)] rounded-md shadow-lg mb-2">
-      <span class="block text-center">Humidity</span>
+      <span class="block text-center">{{ t('weather.humidity') }}</span>
       <span class="block text-center font-semibold">
         {{ actualWeather()?.current?.relative_humidity_2m | number:'1.0-0' }} {{
         actualWeather()?.current_units?.relative_humidity_2m}}
@@ -63,7 +65,7 @@
 
     <div
       class="info-box wind-speed-box p-4 bg-[linear-gradient(90deg,_rgba(77,_77,_77,_0)_0%,_rgba(2,_2,_60,_0)_12%,_rgba(0,_0,_0,_0.31)_100%)] rounded-md shadow-lg mb-2">
-      <span class="block text-center">Precipitation</span>
+      <span class="block text-center">{{ t('weather.precipitation') }}</span>
       <span class="block text-center font-semibold">
         {{ actualWeather()?.current?.precipitation | number:'1.0-0' }} {{
         actualWeather()?.current_units?.precipitation}}

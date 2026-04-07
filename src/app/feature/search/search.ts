@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { TranslocoDirective } from '@jsverse/transloco';
 import {
   AutoCompleteModule,
   AutoCompleteSelectEvent,
@@ -37,6 +38,7 @@ import {
     AutoCompleteModule,
     IconField,
     InputIcon,
+    TranslocoDirective,
   ],
   templateUrl: './search.html',
   styleUrl: './search.scss',

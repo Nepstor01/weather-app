@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 import {
   CityCoords,
   WeatherApiResponse,
@@ -8,7 +9,7 @@ import { WEATHER_CODE_ICON_MAP } from '../../utils/weather-code-map';
 
 @Component({
   selector: 'app-actual-weather',
-  imports: [CommonModule],
+  imports: [CommonModule, TranslocoDirective],
   templateUrl: './actual-weather.html',
   styleUrl: './actual-weather.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

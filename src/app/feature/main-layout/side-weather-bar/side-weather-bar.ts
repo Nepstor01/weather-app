@@ -7,7 +7,9 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { SelectModule } from 'primeng/select';
 import { of, switchMap, withLatestFrom } from 'rxjs';
 import { EventsBusService } from '../../../core/services/events-bus.service';
@@ -16,7 +18,12 @@ import { WeatherApiResponse } from '../../../shared/interfaces/city-coords.inter
 import { WEATHER_CODE_ICON_MAP } from '../../utils/weather-code-map';
 @Component({
   selector: 'app-side-weather-bar',
-  imports: [CommonModule, SelectModule, ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    SelectModule,
+    ReactiveFormsModule,
+    TranslocoDirective,
+  ],
   templateUrl: './side-weather-bar.html',
   styleUrl: './side-weather-bar.scss',
 })
@@ -24,10 +31,15 @@ export class SideWeatherBar {
   public actualWeather = input<WeatherApiResponse | null>(null);
   // DI
   private readonly eventsBusService = inject(EventsBusService);
+  private readonly translocoService = inject(TranslocoService);
+  private readonly weatherService = inject(WeatherApi);
 
   public selectedDayControl = new FormControl<string | null>(null);
   public selectedDayHourly = signal<WeatherApiResponse | null>(null);
-  private readonly weatherService = inject(WeatherApi);
+
+  public currentLang = toSignal(this.translocoService.langChanges$, {
+    initialValue: this.translocoService.getActiveLang(),
+  });
 
   // Effect: Set first day only on initial load
   private effectSetFirstDay = effect(
@@ -108,11 +120,23 @@ export class SideWeatherBar {
     const daily = this.actualWeather()?.daily;
     if (!daily) return [];
 
-    console.log('WeekDays Runs');
+    // Track language changes to update day names
+    const currentLang = this.currentLang();
+
+    // Map language codes to locale strings
+    const localeMap: Record<string, string> = {
+      en: 'en-US',
+      ru: 'ru-RU',
+      ro: 'ro-RO',
+    };
+
+    const locale = localeMap[currentLang] || 'en-US';
+
+    console.log('WeekDays Runs with locale:', locale);
 
     return daily.time.map(date => ({
       date,
-      label: new Date(date).toLocaleDateString('en-EN', {
+      label: new Date(date).toLocaleDateString(locale, {
         weekday: 'long',
       }),
     }));

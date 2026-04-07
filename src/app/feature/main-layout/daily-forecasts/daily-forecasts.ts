@@ -1,5 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoService } from '@jsverse/transloco';
 import {
   CityCoords,
   WeatherApiResponse,
@@ -16,13 +18,34 @@ export class DailyForecasts {
   public actualWeather = input<WeatherApiResponse | null>(null);
   public selectedCity = input<CityCoords | null>(null);
 
-  public get dailyForecast() {
-    const daily = this.actualWeather()?.daily;
+  private readonly translocoService = inject(TranslocoService);
 
+  public currentLang = toSignal(this.translocoService.langChanges$, {
+    initialValue: this.translocoService.getActiveLang(),
+  });
+
+  public dailyForecast = computed(() => {
+    const daily = this.actualWeather()?.daily;
     if (!daily) return [];
+
+    // Track language changes
+    const currentLang = this.currentLang();
+
+    // Map language codes to locale strings
+    const localeMap: Record<string, string> = {
+      en: 'en-US',
+      ru: 'ru-RU',
+      ro: 'ro-RO',
+    };
+
+    const locale = localeMap[currentLang] || 'en-US';
 
     return daily.time.map((date, index) => ({
       date,
+      formattedDate: new Date(date).toLocaleDateString(locale, {
+        weekday: 'short',
+        day: '2-digit',
+      }),
       maxTemp: daily.temperature_2m_max[index],
       minTemp: daily.temperature_2m_min[index],
       weatherCode: daily.weathercode[index],
@@ -31,5 +54,5 @@ export class DailyForecasts {
         WEATHER_CODE_ICON_MAP[daily.weathercode[index]]?.icon ??
         '/images/icon-unknown.webp',
     }));
-  }
+  });
 }

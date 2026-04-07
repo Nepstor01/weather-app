@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { Header } from '../header/header';
 import { Search } from '../search/search';
 import { ActualWeather } from './actual-weather/actual-weather';
@@ -15,6 +16,7 @@ import { SideWeatherBar } from './side-weather-bar/side-weather-bar';
     DailyForecasts,
     Search,
     SideWeatherBar,
+    TranslocoDirective,
   ],
   templateUrl: './weather-main.html',
   styleUrl: './weather-main.scss',

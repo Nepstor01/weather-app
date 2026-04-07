@@ -9,6 +9,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { EventsBusService } from '../../core/services/events-bus.service';
 import { CityCoords } from '../../shared/interfaces/city-coords.interfaces';
@@ -30,10 +31,13 @@ export class Units {
 
   public isOpen = signal(false);
   public isLangOpen = signal(false);
-  public currentLang = signal('en');
+  public currentLang = toSignal(this.translocoService.langChanges$, {
+    initialValue: this.translocoService.getActiveLang(),
+  });
   public availableLangs = [
-    { code: 'en', label: 'English', flag: '🇬🇧' },
-    { code: 'ru', label: 'Русский', flag: '🇷🇺' },
+    { code: 'en', label: 'English', flag: '/assets/flags/usa.png' },
+    { code: 'ru', label: 'Русский', flag: '/assets/flags/ru.png' },
+    { code: 'ro', label: 'Română', flag: '/assets/flags/md.png' },
   ];
 
   public currentLangFlag = computed(() => {
@@ -41,7 +45,65 @@ export class Units {
     return lang?.flag ?? '🇬🇧';
   });
 
-  private unitOptions = signal<any[]>([]);
+  private unitOptions = signal<any[]>([
+    {
+      labelKey: 'units_selector.temperature',
+      items: [
+        {
+          labelKey: 'units_selector.celsius',
+          value: 'metric',
+          group: 'temperature',
+          system: 'metric',
+          disabled: true,
+        },
+        {
+          labelKey: 'units_selector.fahrenheit',
+          value: 'imperial',
+          group: 'temperature',
+          system: 'imperial',
+          disabled: true,
+        },
+      ],
+    },
+    {
+      labelKey: 'units_selector.windSpeed',
+      items: [
+        {
+          labelKey: 'units_selector.kmh',
+          value: 'metric',
+          group: 'wind',
+          system: 'metric',
+          disabled: true,
+        },
+        {
+          labelKey: 'units_selector.ms',
+          value: 'imperial',
+          group: 'wind',
+          system: 'imperial',
+          disabled: true,
+        },
+      ],
+    },
+    {
+      labelKey: 'units_selector.precipitation',
+      items: [
+        {
+          labelKey: 'units_selector.millimeters',
+          value: 'metric',
+          group: 'precipitation',
+          system: 'metric',
+          disabled: true,
+        },
+        {
+          labelKey: 'units_selector.inches',
+          value: 'imperial',
+          group: 'precipitation',
+          system: 'imperial',
+          disabled: true,
+        },
+      ],
+    },
+  ]);
 
   public unitsSettings = output<string>();
 
@@ -49,11 +111,14 @@ export class Units {
   public readonly viewOptions = computed(() => {
     console.log('viewOptions recompute', this.system());
     const activeSystem = this.system();
+    const lang = this.currentLang(); // Track language changes
 
     return this.unitOptions().map(group => ({
       ...group,
+      label: this.translocoService.translate(group.labelKey),
       items: group.items.map((item: any) => ({
         ...item,
+        label: this.translocoService.translate(item.labelKey),
         checked: item.system === activeSystem,
       })),
     }));
@@ -64,68 +129,6 @@ export class Units {
   @HostListener('document:keydown.escape')
   onEscapePress(): void {
     this.closeDropdown();
-  }
-
-  constructor() {
-    this.unitOptions.set([
-      {
-        label: 'Temperature',
-        items: [
-          {
-            label: 'Celsius (°C)',
-            value: 'metric',
-            group: 'temperature',
-            system: 'metric',
-            disabled: true,
-          },
-          {
-            label: 'Fahrenheit (°F)',
-            value: 'imperial',
-            group: 'temperature',
-            system: 'imperial',
-            disabled: true,
-          },
-        ],
-      },
-      {
-        label: 'Wind Speed',
-        items: [
-          {
-            label: 'km/h',
-            value: 'metric',
-            group: 'wind',
-            system: 'metric',
-            disabled: true,
-          },
-          {
-            label: 'm/s',
-            value: 'imperial',
-            group: 'wind',
-            system: 'imperial',
-            disabled: true,
-          },
-        ],
-      },
-      {
-        label: 'Precipitation',
-        items: [
-          {
-            label: 'Millimeters (mm)',
-            value: 'metric',
-            group: 'precipitation',
-            system: 'metric',
-            disabled: true,
-          },
-          {
-            label: 'Inches (in)',
-            value: 'imperial',
-            group: 'precipitation',
-            system: 'imperial',
-            disabled: true,
-          },
-        ],
-      },
-    ]);
   }
 
   public toggleDropdown(): void {
@@ -145,14 +148,15 @@ export class Units {
   }
 
   public changeLang(langCode: string): void {
+    console.log(langCode);
+
     this.translocoService.setActiveLang(langCode);
-    this.currentLang.set(langCode);
     this.closeLangDropdown();
   }
 
   public togglePreset(): void {
     if (!this.selectedCity()) {
-      alert('Please select a city first to change units');
+      alert(this.translocoService.translate('units_selector.selectCityFirst'));
       return;
     }
 

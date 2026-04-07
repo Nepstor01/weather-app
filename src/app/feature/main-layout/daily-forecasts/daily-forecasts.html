@@ -1,13 +1,19 @@
 <section class="daily-forecast-wrapper">
   <div class="daily-container grid grid-cols-2 gap-4 lg:grid-cols-7">
-    @for (day of dailyForecast; track day.date) {
-    <div class="daily-card flex flex-col items-center p-4 text-white">
+    @for (day of dailyForecast(); track day.date; let i = $index) {
+    <div
+      class="daily-card flex flex-col items-center p-4 text-white"
+      [style.animation-delay]="i * 80 + 'ms'">
       <!-- Date -->
-      <div class="text-sm opacity-80">{{ day.date | date:'EEE, dd' }}</div>
+      <div class="text-sm opacity-80">{{ day.formattedDate }}</div>
 
       <!-- Weather Icon -->
-      <div class="my-2">
-        <img [src]="day.iconWeather" alt="Weather Icon" class="w-12 h-12" />
+      <div class="my-2 weather-icon-wrapper">
+        <img
+          [src]="day.iconWeather"
+          alt="Weather Icon"
+          class="w-12 h-12"
+          loading="lazy" />
       </div>
 
       <!-- Temperature -->

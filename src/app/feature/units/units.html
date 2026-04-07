@@ -3,21 +3,30 @@
     <!-- Language Switcher -->
     <div class="lang-switcher relative">
       <button
-        class="lang-button flex items-center gap-2 px-3 py-2 bg-gray-700 rounded-md text-white hover:bg-gray-600"
+        class="lang-button flex items-center gap-2 bg-gray-700 rounded-md text-white hover:bg-gray-600 p-[0.8rem]"
         (click)="toggleLangDropdown()">
-        <span>{{ currentLangFlag() }}</span>
         <i class="pi pi-chevron-down text-xs"></i>
+        <img
+          [src]="currentLangFlag()"
+          [alt]="currentLang()"
+          width="24"
+          height="24" />
       </button>
 
       @if(isLangOpen()) {
+      <!-- Backdrop должен быть ПЕРЕД panel -->
       <div
-        class="lang-panel absolute top-full left-0 mt-1 bg-white rounded-md shadow-lg z-50 min-w-[150px]">
+        class="lang-backdrop fixed inset-0 z-[999]"
+        (click)="closeLangDropdown()"></div>
+
+      <div
+        class="lang-panel absolute top-full left-0 mt-1 bg-white rounded-md shadow-lg z-[1000] min-w-[150px]">
         @for (lang of availableLangs; track lang.code) {
         <div
           class="lang-option px-4 py-2 cursor-pointer hover:bg-gray-100 flex items-center gap-2"
           [class.active]="lang.code === currentLang()"
           (click)="changeLang(lang.code)">
-          <span>{{ lang.flag }}</span>
+          <img [src]="lang.flag" [alt]="lang.label" width="24" height="24" />
           <span class="text-gray-700">{{ lang.label }}</span>
           @if(lang.code === currentLang()) {
           <i class="pi pi-check ml-auto text-blue-500"></i>
@@ -25,10 +34,6 @@
         </div>
         }
       </div>
-
-      <div
-        class="lang-backdrop fixed inset-0 z-40"
-        (click)="closeLangDropdown()"></div>
       }
     </div>
 
@@ -50,7 +55,8 @@
               type="button"
               class="p-2 bg-blue-500 text-white rounded w-full"
               (click)="togglePreset()">
-              Switch to {{ activePreset === 'metric' ? 'Imperial' : 'Metric' }}
+              {{ t('units_selector.switchTo') }} {{ activePreset === 'metric' ?
+              t('units_selector.imperial') : t('units_selector.metric') }}
             </button>
           </div>
         </div>
@@ -84,7 +90,9 @@
 
     <!-- Backdrop to close dropdown -->
     @if(isOpen()) {
-    <div class="dropdown-backdrop" (click)="closeDropdown()"></div>
+    <div
+      class="dropdown-backdrop fixed inset-0 z-[999]"
+      (click)="closeDropdown()"></div>
     }
   </div>
 </div>

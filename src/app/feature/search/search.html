@@ -1,9 +1,7 @@
-<section class="searching-container p-4">
+<section class="searching-container p-4" *transloco="let t;">
   <form [formGroup]="searchTermForm" (ngSubmit)="submitForm()" class="w-[100%]">
     <div class="search-title pb-[2rem] text-center">
-      <h2 class="text-white text-2xl font-semibold">
-        How the sky looking today?
-      </h2>
+      <h2 class="text-white text-2xl font-semibold">{{ t('search.title') }}</h2>
     </div>
 
     <div
@@ -15,6 +13,7 @@
           panelStyleClass="!bg-gray-700 !text-white !rounded-md !mt-2"
           class="w-full"
           formControlName="searchTerm"
+          [placeholder]="t('search.placeholder')"
           [showClear]="true"
           [suggestions]="cities()!"
           (completeMethod)="search($event)"
@@ -32,7 +31,7 @@
 
       <p-button
         [unstyled]="true"
-        label="Search"
+        [label]="t('search.button')"
         type="button"
         (click)="submitForm()"
         class="bg-blue-500 border-none p-2 w-24 rounded-sm text-white hover:bg-blue-600 focus:bg-blue-700 ml-5 text-center" />
