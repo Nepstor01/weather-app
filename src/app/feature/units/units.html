@@ -1,4 +1,39 @@
 <div class="units p-2 sm:p-4 lg:p-8" *transloco="let t;">
+
+  <!-- Custom Modal -->
+  @if(showModal()) {
+  <div class="modal-backdrop fixed inset-0 z-2000 flex items-start justify-center pt-[20vh] px-4"
+       role="button" tabindex="0"
+       (click)="showModal.set(false)"
+       (keydown.escape)="showModal.set(false)">
+    <div class="modal-box relative bg-[#1e2a4a] border border-white/15 rounded-2xl shadow-2xl
+                w-full max-w-xs sm:max-w-sm p-5 sm:p-6 text-white text-center"
+         role="dialog" aria-modal="true"
+         (click)="$event.stopPropagation()"
+         (keydown)="$event.stopPropagation()">
+      <!-- Icon -->
+      <div class="mb-4 flex justify-center">
+        <div class="w-14 h-14 rounded-full bg-blue-500/20 flex items-center justify-center">
+          <i class="pi pi-map-marker text-blue-400 text-2xl"></i>
+        </div>
+      </div>
+      <!-- Message -->
+      <p class="text-base leading-relaxed text-gray-200">
+        {{ t('units_selector.selectCityFirst') }}
+      </p>
+      <!-- OK Button -->
+      <button
+        class="mt-6 w-full py-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 active:bg-blue-700
+               text-white font-semibold transition-colors duration-200"
+        (click)="showModal.set(false)">
+        OK
+      </button>
+    </div>
+  </div>
+  <!-- Backdrop blur -->
+  <div class="fixed inset-0 z-1999 bg-black/50 backdrop-blur-sm"></div>
+  }
+
   <div class="flex items-center gap-4">
     <!-- Language Switcher -->
     <div class="lang-switcher relative">

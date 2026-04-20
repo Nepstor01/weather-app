@@ -31,6 +31,7 @@ export class Units {
 
   public isOpen = signal(false);
   public isLangOpen = signal(false);
+  public showModal = signal(false);
   public currentLang = toSignal(this.translocoService.langChanges$, {
     initialValue: this.translocoService.getActiveLang(),
   });
@@ -154,7 +155,7 @@ export class Units {
 
   public togglePreset(): void {
     if (!this.selectedCity()) {
-      alert(this.translocoService.translate('units_selector.selectCityFirst'));
+      this.showModal.set(true);
       return;
     }
 
