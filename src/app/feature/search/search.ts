@@ -66,7 +66,7 @@ export class Search implements OnInit {
       .pipe(
         filter(value => typeof value === 'string'),
         map(value => value.trim()),
-        filter(value => value.length >= 2),
+        filter(value => value.length >= 3),
         debounceTime(300),
         distinctUntilChanged(),
         switchMap(value => this.weatherService.getCoordsByCity(value)),
@@ -87,7 +87,7 @@ export class Search implements OnInit {
     const typedValue = this.searchTermForm.get('searchTerm')?.value;
     const query = typeof typedValue === 'string' ? typedValue.trim() : (typedValue as CityCoords)?.name?.trim();
 
-    if (!query || query.length < 2) return;
+    if (!query || query.length < 3) return;
 
     this.weatherService.getCoordsByCity(query).subscribe(cities => {
       const first = cities?.[0];
@@ -125,7 +125,7 @@ export class Search implements OnInit {
   public search(event: { query: string }) {
     const value = event.query?.trim();
 
-    if (!value || value.length < 2) {
+    if (!value || value.length < 3) {
       this.cities.set([]);
       return;
     }
