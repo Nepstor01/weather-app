@@ -1,12 +1,13 @@
 <section class="daily-forecast-wrapper" *transloco="let t;">
   <!-- Section: Daily Forecast -->
-  <h2 class="section-title text-white text-lg font-semibold opacity-70 uppercase tracking-widest px-1 border-l-4 border-blue-400 pl-3 mb-4">
+  <h2
+    class="section-title text-white text-lg font-semibold opacity-70 uppercase tracking-widest px-1 border-l-4 border-blue-400 pl-3 mb-4">
     {{ t('sections.dailyForecast') }}
   </h2>
   <div class="daily-container grid grid-cols-2 gap-4 lg:grid-cols-7">
     @for (day of dailyForecast(); track day.date; let i = $index) {
     <div
-      class="daily-card flex flex-col items-center p-4 text-white"
+      class="daily-card flex flex-col items-center p-2 text-white"
       [style.animation-delay]="i * 80 + 'ms'">
       <!-- Date -->
       <div class="text-sm opacity-80">{{ day.formattedDate }}</div>
