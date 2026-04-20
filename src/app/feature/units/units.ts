@@ -109,7 +109,6 @@ export class Units {
 
   public readonly system = signal<string>('metric');
   public readonly viewOptions = computed(() => {
-    console.log('viewOptions recompute', this.system());
     const activeSystem = this.system();
     const lang = this.currentLang(); // Track language changes
 
@@ -148,7 +147,6 @@ export class Units {
   }
 
   public changeLang(langCode: string): void {
-    console.log(langCode);
 
     this.translocoService.setActiveLang(langCode);
     this.closeLangDropdown();
@@ -163,7 +161,6 @@ export class Units {
     this.system.set(this.system() === 'metric' ? 'imperial' : 'metric');
     this.activePreset = this.system();
 
-    console.log(this.viewOptions());
 
     if (this.system() === 'imperial') {
       this.eventsBusService.publishUnitsSettingChange({
@@ -181,7 +178,6 @@ export class Units {
         precipitation_unit: null,
         wind_speed_unit: null,
       });
-      console.log('metric selected');
     }
   }
 }

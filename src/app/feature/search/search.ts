@@ -110,7 +110,6 @@ export class Search implements OnInit {
   }
 
   public onSelectionChange(city: AutoCompleteSelectEvent): void {
-    console.log('Selected city:', city);
     this.publishSelectedCity.emit(city.value);
     this.selectedCity.set(city.value);
 

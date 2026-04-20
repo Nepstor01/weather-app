@@ -18,10 +18,4 @@ export class Header {
   public getLocal = () => {
     return localStorage.getItem('local');
   };
-
-  ngOnInit() {}
-
-  public updateWeatherSettings(unit: string): void {
-    console.log('Header: Weather settings updated', unit);
-  }
 }

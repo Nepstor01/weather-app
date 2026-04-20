@@ -51,7 +51,6 @@ export class SideWeatherBar {
 
       // Only set first day if no day is selected yet
       if (this.selectedDayControl.value === null) {
-        console.log('Setting initial day to:', days[0].date);
         this.selectedDayControl.setValue(days[0].date);
       }
     },
@@ -70,7 +69,6 @@ export class SideWeatherBar {
       const selectedDay = this.selectedDayControl.value;
       if (!selectedDay) return;
 
-      console.log('Reloading data for selected day:', selectedDay);
 
       // Reload hourly data for the currently selected day with current units
       of(selectedDay)
@@ -132,7 +130,6 @@ export class SideWeatherBar {
 
     const locale = localeMap[currentLang] || 'en-US';
 
-    console.log('WeekDays Runs with locale:', locale);
 
     return daily.time.map(date => ({
       date,
@@ -143,7 +140,6 @@ export class SideWeatherBar {
   });
 
   public onDayChange(event: any) {
-    console.log('Selected day:', this.actualWeather());
     if (!this.actualWeather()) return;
 
     if (event.value === null) return;

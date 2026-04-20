@@ -21,7 +21,6 @@ export class ActualWeather {
   public selectedCity = input<CityCoords | null>(null);
 
   get weatherIcon() {
-    console.log(this.actualWeather());
 
     const code = this.actualWeather()?.current.weather_code;
     return (

@@ -45,7 +45,6 @@ export class WeatherApi {
 
     return this.eventsBusService.unitsSettings$.pipe(
       switchMap(units => {
-        console.log(units);
 
         let params = new HttpParams()
           .set('latitude', units.latitude?.toString() ?? '')
