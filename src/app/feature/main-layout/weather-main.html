@@ -1,4 +1,5 @@
-<section class="main-container p-1 lg:p-5" *transloco="let t;">
+<section class="main-container" *transloco="let t;">
+  <div class="content-center-wrapper">
   <app-header [selectedCity]="selectedCity()"></app-header>
   <app-search
     (weatherData)="updateWeatherInfo($event)"
@@ -25,4 +26,5 @@
     <p>{{ t('noResults') }}</p>
   </div>
   }
+  </div>
 </section>

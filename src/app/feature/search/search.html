@@ -5,7 +5,7 @@
     </div>
 
     <div
-      class="search-container mb-4 flex items-center justify-center flex-wrap gap-2">
+      class="search-container mb-4 flex flex-col sm:flex-row items-center justify-center gap-2">
       <p-iconfield iconPosition="left" class="w-full max-w-2xl">
         <p-inputicon class="pi pi-search !text-white"></p-inputicon>
         <p-autocomplete
@@ -17,6 +17,7 @@
           [placeholder]="t('search.placeholder')"
           [showClear]="true"
           [suggestions]="cities()!"
+          appendTo="body"
           (completeMethod)="search($event)"
           (onClear)="clearSearchData()"
           (onSelect)="onSelectionChange($event)"
@@ -36,7 +37,7 @@
         [label]="t('search.button')"
         type="button"
         (click)="submitForm()"
-        class="bg-blue-500 border-none p-2 w-24 rounded-sm text-white hover:bg-blue-600 focus:bg-blue-700 ml-5 text-center" />
+        class="hidden sm:block bg-blue-500 border-none p-2 w-24 rounded-sm text-white hover:bg-blue-600 focus:bg-blue-700 sm:ml-5 text-center" />
     </div>
   </form>
 </section>

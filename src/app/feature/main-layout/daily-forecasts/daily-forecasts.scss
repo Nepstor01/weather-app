@@ -28,6 +28,8 @@
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  /* Fixed height prevents reflow on language change */
+  min-height: 130px;
 
   /* Subtle gradient overlay */
   &::before {

@@ -1,4 +1,4 @@
-<section class="actual-weather-container w-sm" *transloco="let t;">
+<section class="actual-weather-container w-full" *transloco="let t;">
   <div
     class="actual-weather-content rounded-md shadow-lg text-white bg-gradient-to-tr from-sky-300 to-gray-700 text-center overflow-y-auto max-h-[600px]">
     <div class="title flex items-center justify-between p-4">
@@ -19,15 +19,15 @@
 
     @for (hour of hourlyUpdatedForecast(); track hour.time; let i = $index) {
     <div
-      class="hourly-card flex items-center justify-between text-white border-1 border-solid mb-2 mr-4 ml-4 pr-4 pl-4 last:mb-5 rounded-lg p-2 !shadow-lg"
+      class="hourly-card flex items-center justify-between text-white border-1 border-solid mb-2 mt-2 mr-4 ml-4 pr-4 pl-4 last:mb-5 rounded-lg p-2 !shadow-lg"
       [style.animation-delay]="i * 30 + 'ms'">
       <!-- Time -->
-      <div class="text-2xl opacity-80 font-bold">
+      <div class="w-14 text-2xl opacity-80 font-bold shrink-0">
         {{ hour.time | date:'HH:mm' }}
       </div>
 
       <!-- Weather Icon -->
-      <div class="weather-icon-wrapper">
+      <div class="w-10 flex justify-center shrink-0">
         <img
           [src]="hour.iconWeather"
           alt="Weather Icon"
@@ -36,13 +36,13 @@
       </div>
 
       <!-- Temperature -->
-      <div class="text-2xl font-semibold">
+      <div class="w-20 text-2xl font-semibold text-center shrink-0">
         {{ hour.temp | number:'1.0-0' }}
         {{selectedDayHourly()?.hourly_units?.temperature_2m}}
       </div>
 
       <!-- Wind -->
-      <div class="text-xs opacity-60">
+      <div class="w-16 text-xs opacity-60 text-right shrink-0">
         💨 {{ hour.windSpeed | number:'1.0-0' }}
         {{selectedDayHourly()?.hourly_units?.windspeed_10m}}
       </div>

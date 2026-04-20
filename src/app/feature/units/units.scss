@@ -63,6 +63,10 @@
       .custom-select-label {
         color: #fff;
         font-size: 0.85rem;
+        /* Fixed width prevents button from resizing on language change */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
 
         @media (min-width: 640px) {
           font-size: 1rem;
@@ -124,6 +128,9 @@
             cursor: pointer;
             font-size: 0.875rem;
             transition: background-color 0.2s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
 
             &:hover {
               background-color: #2563eb;

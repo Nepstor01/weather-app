@@ -4,6 +4,9 @@
   color: var(--text-white);
   overflow-y: auto;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  will-change: scroll-position;
 
   /* Modern Multi-layer Background */
   background: 
@@ -34,7 +37,7 @@
         #7c5ba7 100%
       );
 
-  background-attachment: fixed;
+  /* background-attachment: fixed causes repaints on mobile scroll — removed */
   background-size: cover;
 
   /* Animated subtle overlay */
@@ -56,9 +59,11 @@
         rgba(83, 52, 131, 0.08) 0%,
         transparent 50%
       );
+    /* Reduce animation cost on mobile: use opacity only, no transform/scale */
     animation: atmosphericMove 20s ease-in-out infinite;
     pointer-events: none;
     z-index: 0;
+    will-change: opacity;
   }
 
   /* Dark overlay for better text readability */
@@ -79,11 +84,52 @@
   0%,
   100% {
     opacity: 1;
-    transform: translate(0, 0) scale(1);
   }
   50% {
-    opacity: 0.8;
-    transform: translate(-10px, -10px) scale(1.05);
+    opacity: 0.7;
+  }
+}
+
+.content-center-wrapper {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 8px;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+
+  @media (min-width: 1024px) {
+    padding: 0 20px;
+  }
+}
+
+/* ── Stable layout: widths must not change on language switch ── */
+.weather-wrapper {
+  align-items: flex-start;
+}
+
+.weather-now-section {
+  flex: 1 1 640px;
+  min-width: 0;
+  width: 100%;
+}
+
+.side-bar-weather {
+  flex: 0 0 360px;
+  width: 360px;
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .weather-now-section {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .side-bar-weather {
+    flex: 1 1 100%;
+    width: 100%;
   }
 }
 
