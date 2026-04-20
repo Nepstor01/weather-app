@@ -112,12 +112,7 @@ export class Search implements OnInit {
   public onSelectionChange(city: AutoCompleteSelectEvent): void {
     this.publishSelectedCity.emit(city.value);
     this.selectedCity.set(city.value);
-
-    // this.weatherService
-    //   .getWeatherByCoords(city.value.latitude, city.value.longitude)
-    //   .subscribe(res => {
-    //     this.weatherData.emit(res);
-    //   });
+    this.fetchWeather(city.value);
   }
 
   public clearSearchData(): void {

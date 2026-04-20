@@ -16,6 +16,33 @@
     }
   }
 
+  // Force text color in autocomplete dropdown across all browsers
+  ::ng-deep {
+    .p-autocomplete-overlay {
+      background-color: #374151 !important; // gray-700
+
+      .p-autocomplete-option {
+        color: #ffffff !important;
+        background: transparent;
+
+        &:hover,
+        &.p-focus {
+          background-color: #4b5563 !important; // gray-600
+          color: #ffffff !important;
+        }
+
+        span {
+          color: inherit !important;
+        }
+      }
+
+      .p-autocomplete-empty-message {
+        color: #d1d5db !important; // gray-300
+        padding: 0.75rem 1rem;
+      }
+    }
+  }
+
   button {
     background: linear-gradient(
       135deg,
