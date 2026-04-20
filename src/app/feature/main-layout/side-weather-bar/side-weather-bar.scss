@@ -3,6 +3,38 @@ a:hover {
   background-color: #000;
 }
 
+// Force white text in p-select across all browsers
+::ng-deep {
+  p-select .p-select {
+    background: rgba(55, 65, 81, 0.8) !important;
+    border: none !important;
+    color: #ffffff !important;
+
+    .p-select-label {
+      color: #ffffff !important;
+    }
+
+    .p-select-dropdown .p-icon {
+      color: #ffffff !important;
+    }
+  }
+
+  .p-select-overlay {
+    background: #374151 !important;
+    z-index: 9999 !important;
+
+    .p-select-option {
+      color: #ffffff !important;
+
+      &.p-select-option-selected,
+      &:hover {
+        background: #4b5563 !important;
+        color: #ffffff !important;
+      }
+    }
+  }
+}
+
 .actual-weather-content {
   /* Glass morphism container */
   background: linear-gradient(
@@ -23,6 +55,9 @@ a:hover {
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   background: rgba(255, 255, 255, 0.05);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 10;
+  overflow: visible;
 
   h4 {
     font-weight: 600;
