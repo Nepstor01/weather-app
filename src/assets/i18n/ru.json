@@ -1,7 +1,7 @@
 {
   "units": "Единицы",
   "search": {
-    "title": "Как выглядит небо сегодня?",
+    "title": "Узнай погоду раньше, чем выйдешь из дома",
     "placeholder": "Пожалуйста, введите название города",
     "button": "Поиск"
   },
@@ -15,6 +15,12 @@
   "sidebar": {
     "hourlyForecast": "Почасовой прогноз",
     "selectCity": "Выберите город"
+  },
+  "sections": {
+    "currentWeather": "Сейчас",
+    "currentDetails": "Детали погоды",
+    "dailyForecast": "Прогноз по дням",
+    "hourlyForecast": "Прогноз по часам"
   },
   "units_selector": {
     "switchTo": "Переключить на",

@@ -1,58 +1,72 @@
 .actual-weather-wrapper {
   min-height: 275px;
-  border-radius: 16px;
+  border-radius: 20px;
   position: relative;
   overflow: hidden;
 
-  /* Glass morphism background */
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.15) 0%,
-      rgba(255, 255, 255, 0.05) 100%
-    ),
-    url(/images/bg-today-large.svg);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
+  /* Deep sky gradient */
+  background: linear-gradient(
+    135deg,
+    #0f2057 0%,
+    #1a3a7c 25%,
+    #1e4d8c 50%,
+    #2a3f8f 75%,
+    #1b2f6e 100%
+  );
 
-  backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 8px 40px rgba(10, 20, 80, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Subtle gradient overlay */
+  /* Soft aurora glow top-right */
   &::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(148, 187, 233, 0.1) 0%,
-      rgba(83, 52, 131, 0.1) 100%
+    top: -40px;
+    right: -40px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(99, 179, 237, 0.25) 0%,
+      rgba(99, 179, 237, 0) 70%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Subtle warm glow bottom-left */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(167, 139, 250, 0.2) 0%,
+      rgba(167, 139, 250, 0) 70%
     );
     pointer-events: none;
     z-index: 0;
   }
 
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow:
-      0 16px 48px rgba(0, 0, 0, 0.25),
-      inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.3);
+      0 16px 56px rgba(10, 20, 80, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
   }
 
   .content-wrapper {
     position: relative;
     z-index: 1;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
   }
 }
 

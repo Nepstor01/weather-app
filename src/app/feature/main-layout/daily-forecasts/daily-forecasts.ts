@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslocoService } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import {
   CityCoords,
   WeatherApiResponse,
@@ -10,7 +10,7 @@ import { WEATHER_CODE_ICON_MAP } from '../../utils/weather-code-map';
 
 @Component({
   selector: 'app-daily-forecasts',
-  imports: [CommonModule],
+  imports: [CommonModule, TranslocoDirective],
   templateUrl: './daily-forecasts.html',
   styleUrl: './daily-forecasts.scss',
 })

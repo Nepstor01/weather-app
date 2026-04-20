@@ -77,13 +77,33 @@ export class Search implements OnInit {
   }
 
   public submitForm(): void {
-    console.log('Selected city:', this.selectedCity());
+    // If city was selected from dropdown — use it directly
+    if (this.selectedCity()) {
+      this.fetchWeather(this.selectedCity() as CityCoords);
+      return;
+    }
 
+    // Otherwise search by typed text and use first result
+    const typedValue = this.searchTermForm.get('searchTerm')?.value;
+    const query = typeof typedValue === 'string' ? typedValue.trim() : (typedValue as CityCoords)?.name?.trim();
+
+    if (!query || query.length < 2) return;
+
+    this.weatherService.getCoordsByCity(query).subscribe(cities => {
+      const first = cities?.[0];
+      if (first) {
+        this.selectedCity.set(first);
+        this.publishSelectedCity.emit(first);
+        this.fetchWeather(first);
+      } else {
+        this.weatherData.emit(null);
+      }
+    });
+  }
+
+  private fetchWeather(city: CityCoords): void {
     this.weatherService
-      .getWeatherByCoords(
-        this.selectedCity()!.latitude,
-        this.selectedCity()!.longitude,
-      )
+      .getWeatherByCoords(city.latitude, city.longitude)
       .subscribe(res => {
         this.weatherData.emit(res);
       });

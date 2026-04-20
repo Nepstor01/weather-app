@@ -20,7 +20,7 @@
         [actualWeather]="currentWeather()"></app-side-weather-bar>
     </div>
   </div>
-  } @else {
+  } @else if (hasSearched()) {
   <div class="no-results-found text-center text-white text-2xl p-6">
     <p>{{ t('noResults') }}</p>
   </div>

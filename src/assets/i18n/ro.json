@@ -1,7 +1,7 @@
 {
   "units": "Unități",
   "search": {
-    "title": "Cum arată cerul astăzi?",
+    "title": "Află vremea înainte să ieși din casă",
     "placeholder": "Vă rugăm să introduceți numele orașului",
     "button": "Căutare"
   },
@@ -15,6 +15,12 @@
   "sidebar": {
     "hourlyForecast": "Prognoza pe ore",
     "selectCity": "Selectați un oraș"
+  },
+  "sections": {
+    "currentWeather": "Acum",
+    "currentDetails": "Detalii meteo",
+    "dailyForecast": "Prognoză pe zile",
+    "hourlyForecast": "Prognoză pe ore"
   },
   "units_selector": {
     "switchTo": "Comutați la",

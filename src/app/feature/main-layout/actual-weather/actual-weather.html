@@ -2,6 +2,10 @@
   class="actual-weather-container flex gap-[2rem] flex-col"
   *transloco="let t;">
   @if(actualWeather()) {
+  <!-- Section: Current Weather -->
+  <h2 class="section-title text-white text-lg font-semibold opacity-70 uppercase tracking-widest px-1 border-l-4 border-blue-400 pl-3">
+    {{ t('sections.currentWeather') }}
+  </h2>
   <div class="actual-weather-wrapper w-[100%] flex items-center justify-center">
     <div
       class="content-wrapper flex items-center justify-between p-6 text-white w-full flex-wrap-reverse gap-2">
@@ -27,6 +31,10 @@
   }
 
   <div class="addtional-info-boxes grid grid-cols-2 gap-4 lg:grid-cols-5">
+    <!-- Section: Weather Details -->
+    <h2 class="col-span-2 lg:col-span-5 text-white text-lg font-semibold opacity-70 uppercase tracking-widest px-1 border-l-4 border-blue-400 pl-3">
+      {{ t('sections.currentDetails') }}
+    </h2>
     <div
       class="info-box wind-speed-box p-4 bg-[linear-gradient(90deg,_rgba(77,_77,_77,_0)_0%,_rgba(2,_2,_60,_0)_12%,_rgba(0,_0,_0,_0.31)_100%)] rounded-md shadow-lg mb-2">
       <span class="block text-center">{{ t('weather.feelsLike') }}</span>

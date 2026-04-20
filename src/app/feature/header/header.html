@@ -1,10 +1,12 @@
 <div
-  class="header-wrapper flex items-center justify-center lg:justify-between px-4">
-  <div class="text-xl font-medium text-black dark:text-white">
-    <img class="inline w-50 mr-2" src="/images/logo.svg" alt="logo" />
+  class="header-wrapper flex flex-col md:flex-row md:justify-between md:items-center px-2 sm:px-4">
+  <!-- Logo: centered on mobile, left on desktop -->
+  <div class="flex justify-center md:justify-start">
+    <img class="sm:w-44 lg:w-50" src="/images/logo.svg" alt="logo" />
   </div>
 
-  <div class="header-units w-[225px] lg:w-[400px]">
+  <!-- Units: centered on mobile, right on desktop -->
+  <div class="header-units flex justify-center md:justify-end">
     <app-units [selectedCity]="selectedCity()"></app-units>
   </div>
 </div>

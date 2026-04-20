@@ -1,4 +1,8 @@
-<section class="daily-forecast-wrapper">
+<section class="daily-forecast-wrapper" *transloco="let t;">
+  <!-- Section: Daily Forecast -->
+  <h2 class="section-title text-white text-lg font-semibold opacity-70 uppercase tracking-widest px-1 border-l-4 border-blue-400 pl-3 mb-4">
+    {{ t('sections.dailyForecast') }}
+  </h2>
   <div class="daily-container grid grid-cols-2 gap-4 lg:grid-cols-7">
     @for (day of dailyForecast(); track day.date; let i = $index) {
     <div

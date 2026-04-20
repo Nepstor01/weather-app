@@ -45,12 +45,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.55rem 1rem;
+      padding: 0.4rem 0.6rem;
       border: none;
       border-radius: 8px;
       background: rgb(54, 65, 83);
       cursor: pointer;
       transition: all 0.2s;
+
+      @media (min-width: 640px) {
+        padding: 0.55rem 1rem;
+      }
 
       &:hover {
         border-color: #3b82f6;
@@ -58,7 +62,11 @@
 
       .custom-select-label {
         color: #fff;
-        font-size: 1rem;
+        font-size: 0.85rem;
+
+        @media (min-width: 640px) {
+          font-size: 1rem;
+        }
       }
 
       .custom-select-dropdown-icon {
@@ -96,7 +104,7 @@
       @media (max-width: 640px) {
         left: auto;
         right: 0;
-        width: 250px;
+        width: 220px;
       }
 
       .custom-select-header {

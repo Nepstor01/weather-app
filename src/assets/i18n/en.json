@@ -1,7 +1,7 @@
 {
   "units": "Units",
   "search": {
-    "title": "How the sky looking today?",
+    "title": "Know the weather before you leave",
     "placeholder": "Please type a city name",
     "button": "Search"
   },
@@ -15,6 +15,12 @@
   "sidebar": {
     "hourlyForecast": "Hourly Forecast",
     "selectCity": "Select a City"
+  },
+  "sections": {
+    "currentWeather": "Now",
+    "currentDetails": "Weather Details",
+    "dailyForecast": "Daily Forecast",
+    "hourlyForecast": "Hourly Forecast"
   },
   "units_selector": {
     "switchTo": "Switch to",

@@ -15,12 +15,19 @@ export class WeatherApi {
   private http = inject(HttpClient);
   private eventsBusService = inject(EventsBusService);
 
+  private detectLanguage(text: string): string {
+    // If text contains Cyrillic characters — use Russian, otherwise English
+    return /[а-яёА-ЯЁ]/.test(text) ? 'ru' : 'en';
+  }
+
   public getCoordsByCity(city: string): Observable<CityCoords[] | null> {
+    const language = this.detectLanguage(city);
+
     return this.http
       .get<CityCoords[]>(`${environments.country_api}`, {
         params: {
           name: city,
-          language: 'ru',
+          language,
           format: 'json',
         },
       })

@@ -1,5 +1,5 @@
 <section class="searching-container p-4" *transloco="let t;">
-  <form [formGroup]="searchTermForm" (ngSubmit)="submitForm()" class="w-[100%]">
+  <form [formGroup]="searchTermForm" (ngSubmit)="submitForm()" (keydown.enter)="submitForm()" class="w-[100%]">
     <div class="search-title pb-[2rem] text-center">
       <h2 class="text-white text-2xl font-semibold">{{ t('search.title') }}</h2>
     </div>
@@ -19,6 +19,7 @@
           (completeMethod)="search($event)"
           (onClear)="clearSearchData()"
           (onSelect)="onSelectionChange($event)"
+          [emptyMessage]="t('noResults')"
           optionLabel="name">
           <ng-template pTemplate="item" let-city>
             <div class="flex gap-2">

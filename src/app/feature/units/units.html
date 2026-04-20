@@ -1,16 +1,17 @@
-<div class="units p-8" *transloco="let t;">
+<div class="units p-2 sm:p-4 lg:p-8" *transloco="let t;">
   <div class="flex items-center gap-4">
     <!-- Language Switcher -->
     <div class="lang-switcher relative">
       <button
-        class="lang-button flex items-center gap-2 bg-gray-700 rounded-md text-white hover:bg-gray-600 p-[0.8rem]"
+        class="lang-button flex items-center gap-1 sm:gap-2 bg-gray-700 rounded-md text-white hover:bg-gray-600 p-2 sm:p-[0.8rem]"
         (click)="toggleLangDropdown()">
         <i class="pi pi-chevron-down text-xs"></i>
         <img
           [src]="currentLangFlag()"
           [alt]="currentLang()"
-          width="24"
-          height="24" />
+          width="20"
+          height="20"
+          class="sm:w-6" />
       </button>
 
       @if(isLangOpen()) {
@@ -38,7 +39,7 @@
     </div>
 
     <!-- Units Selector -->
-    <div class="custom-select w-full md:w-56" [class.open]="isOpen()">
+    <div class="custom-select w-27.5 sm:w-40 md:w-56" [class.open]="isOpen()">
       <div class="custom-select-wrapper" (click)="toggleDropdown()">
         <span class="custom-select-label">{{ t('units') }}</span>
         <span class="custom-select-dropdown-icon">
