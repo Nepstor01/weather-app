@@ -37,5 +37,6 @@
     "inches": "Inchi (in)",
     "selectCityFirst": "Vă rugăm să selectați mai întâi un oraș pentru a schimba unitățile"
   },
-  "noResults": "Nu s-au găsit rezultate!"
+  "noResults": "Nu s-au găsit rezultate!",
+  "loading": "Se încarcă datele meteo..."
 }

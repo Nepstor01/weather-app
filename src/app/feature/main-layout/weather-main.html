@@ -3,9 +3,19 @@
   <app-header [selectedCity]="selectedCity()"></app-header>
   <app-search
     (weatherData)="updateWeatherInfo($event)"
-    (publishSelectedCity)="selectedCity.set($event)"></app-search>
+    (publishSelectedCity)="selectedCity.set($event)"
+    (loadingChange)="isLoading.set($event)"></app-search>
 
-  @if(currentWeather()) {
+  @if(isLoading()) {
+  <div class="loading-container flex flex-col items-center justify-center p-12 text-white">
+    <img
+      src="/images/icon-loading.svg"
+      alt="Loading..."
+      class="w-16 h-16 animate-spin"
+    />
+    <p class="mt-4 text-xl">{{ t('loading') }}</p>
+  </div>
+  } @else if(currentWeather()) {
   <div class="weather-wrapper flex justify-center p-4 gap-6 flex-wrap">
     <div class="weather-now-section">
       <app-actual-weather

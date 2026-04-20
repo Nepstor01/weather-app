@@ -37,5 +37,6 @@
     "inches": "Inches (in)",
     "selectCityFirst": "Please select a city first to change units"
   },
-  "noResults": "No search result found!"
+  "noResults": "No search result found!",
+  "loading": "Loading weather data..."
 }

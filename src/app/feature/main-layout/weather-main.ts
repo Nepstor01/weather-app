@@ -26,6 +26,7 @@ export class WeatherMainComponent {
   public selectedCity = signal<any>(null);
   public hourlyWeather = signal<any>(null);
   public hasSearched = signal<boolean>(false);
+  public isLoading = signal<boolean>(false);
 
   public updateWeatherInfo(event: any) {
     this.hasSearched.set(true);

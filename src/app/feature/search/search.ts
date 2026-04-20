@@ -49,8 +49,10 @@ export class Search implements OnInit {
   public cities = signal<CityCoords[] | null>(null);
   public weatherData = output<WeatherApiResponse | null>();
   public publishSelectedCity = output<CityCoords | null>();
+  public loadingChange = output<boolean>();
 
   private selectedCity = signal<CityCoords | null>(null);
+  private isLoading = signal<boolean>(false);
 
   // DI
   private readonly weatherService = inject(WeatherApi);
@@ -89,6 +91,8 @@ export class Search implements OnInit {
 
     if (!query || query.length < 3) return;
 
+    this.isLoading.set(true);
+    this.loadingChange.emit(true);
     this.weatherService.getCoordsByCity(query).subscribe(cities => {
       const first = cities?.[0];
       if (first) {
@@ -96,15 +100,21 @@ export class Search implements OnInit {
         this.publishSelectedCity.emit(first);
         this.fetchWeather(first);
       } else {
+        this.isLoading.set(false);
+        this.loadingChange.emit(false);
         this.weatherData.emit(null);
       }
     });
   }
 
   private fetchWeather(city: CityCoords): void {
+    this.isLoading.set(true);
+    this.loadingChange.emit(true);
     this.weatherService
       .getWeatherByCoords(city.latitude, city.longitude)
       .subscribe(res => {
+        this.isLoading.set(false);
+        this.loadingChange.emit(false);
         this.weatherData.emit(res);
       });
   }
@@ -120,6 +130,8 @@ export class Search implements OnInit {
     this.publishSelectedCity.emit(null);
     this.weatherData.emit(null);
     this.selectedCity.set(null);
+    this.isLoading.set(false);
+    this.loadingChange.emit(false);
   }
 
   public search(event: { query: string }) {
